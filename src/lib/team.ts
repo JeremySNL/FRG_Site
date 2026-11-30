@@ -38,6 +38,7 @@ export const TEAM_AREAS = [
   'juridico',
   'salud',
   'juventud',
+  'seguros',
   'representaciones',
 ] as const;
 export type TeamArea = (typeof TEAM_AREAS)[number];

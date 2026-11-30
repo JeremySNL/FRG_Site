@@ -114,6 +114,7 @@ export interface UiStrings {
   teamAreaGestion: string;
   teamAreaJuridico: string;
   teamAreaSalud: string;
+  teamAreaSeguros: string;
   teamAreaRepresentaciones: string;
   teamAreaJuventud: string;
   translationPendingTitle: string;
