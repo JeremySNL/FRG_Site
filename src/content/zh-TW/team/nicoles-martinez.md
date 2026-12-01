@@ -8,5 +8,5 @@ image: "team/nicoles-martinez.webp"
 imageAlt: "Nicoles Martínez"
 group: "direccion"
 area: "juventud"
-order: 5
+order: 6
 ---
