@@ -27,12 +27,12 @@ const tones: Record<HeroBentoBlock['cards'][number]['type'], Tone> = {
     surface: 'bg-brand-navy shadow-brand-navy/40',
   },
   solidRed: {
-    surface: 'bg-brand-red shadow-brand-red/40',
+    surface: 'bg-accent shadow-accent/40',
   },
   imageRed: {
     surface: '',
-    overlay: 'from-brand-red/90 to-brand-red-strong/90',
-    fallback: 'from-brand-red to-brand-red-strong',
+    overlay: 'from-accent/90 to-brand-navy/90',
+    fallback: 'from-accent to-brand-navy',
   },
   imageBlue: {
     surface: '',
@@ -127,7 +127,7 @@ const tones: Record<HeroBentoBlock['cards'][number]['type'], Tone> = {
                   {card.value}
                 </p>
               )}
-              <h3 class="mt-2 text-xl font-semibold text-white">
+              <h2 class="mt-2 text-xl font-semibold text-white">
                 {card.href ? (
                   <a
                     href={card.href}
@@ -144,7 +144,7 @@ const tones: Record<HeroBentoBlock['cards'][number]['type'], Tone> = {
                 ) : (
                   card.title
                 )}
-              </h3>
+              </h2>
               {card.text && (
                 <p class="mt-2 text-sm leading-relaxed text-white">{card.text}</p>
               )}

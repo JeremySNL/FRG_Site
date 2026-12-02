@@ -21,12 +21,12 @@ const { block } = Astro.props;
 
       <div class="mt-10 space-y-3">
         {block.items.map((item) => (
-          <details class="group rounded-none border-2 border-brand-navy bg-white">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 bg-brand-navy px-6 py-5 font-display text-base font-medium text-white marker:hidden">
+          <details class="group overflow-hidden rounded-2xl border border-accent/20 bg-white shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 bg-tint px-6 py-5 font-display text-base font-medium text-brand-navy marker:hidden hover:bg-tint-strong">
               <span>{item.title}</span>
               <span
                 aria-hidden="true"
-                class="inline-flex size-7 shrink-0 items-center justify-center bg-white text-brand-navy transition-transform duration-200 group-open:rotate-45"
+                class="inline-flex size-7 shrink-0 items-center justify-center rounded-pill bg-accent text-white transition-transform duration-200 group-open:rotate-45"
               >
                 <svg viewBox="0 0 24 24" class="size-4 fill-current">
                   <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" />

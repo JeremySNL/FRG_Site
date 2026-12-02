@@ -124,7 +124,7 @@ const continents = block.continents
           class="scroll-mt-28 py-8"
         >
           <header class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <span class="h-1.5 w-12 shrink-0 bg-brand-red" aria-hidden="true" />
+            <span class="h-1.5 w-12 shrink-0 bg-accent" aria-hidden="true" />
             <h3 class="text-display-sm md:text-display-md">{continent.name}</h3>
             {!continent.general && (
               <span class="rounded-full border border-dashed border-brand-navy/40 px-3 py-1 text-xs font-semibold tracking-wide text-brand-navy/70 uppercase">
@@ -156,7 +156,7 @@ const continents = block.continents
                 </div>
               )}
               <div class="min-w-0">
-                <div class="mb-2 inline-flex items-center gap-2 bg-brand-red px-3 py-1.5 text-[0.7rem] font-bold tracking-[0.15em] text-white uppercase">
+                <div class="mb-2 inline-flex items-center gap-2 bg-brand-navy px-3 py-1.5 text-xs font-bold tracking-[0.15em] text-white uppercase">
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 20 20"
@@ -216,7 +216,7 @@ const continents = block.continents
                     {ambassador.data.name}
                   </h5>
                   {roleLine(ambassador) && (
-                    <p class="mt-1 text-xs leading-snug font-medium text-brand-red">
+                    <p class="mt-1 text-xs leading-snug font-medium text-accent">
                       {roleLine(ambassador)}
                     </p>
                   )}
@@ -239,14 +239,14 @@ const continents = block.continents
                 <a
                   href={vacancyHref(continent.name, country)}
                   aria-label={ui.ambassadorVacancyCta.replace('{country}', country)}
-                  class="rounded-full border border-brand-navy/25 bg-white px-3 py-1 text-sm text-brand-navy transition-colors hover:border-brand-red hover:text-brand-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+                  class="rounded-full border border-brand-navy/25 bg-white px-3 py-1 text-sm text-brand-navy transition-colors hover:border-brand-red hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
                 >
                   {country}
                 </a>
               ))}
               <a
                 href={vacancyHref(continent.name)}
-                class="inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red sm:ml-auto"
+                class="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red sm:ml-auto"
               >
                 {ui.ambassadorVacancyCtaGeneric}
                 <span aria-hidden="true">→</span>
@@ -260,7 +260,7 @@ const continents = block.continents
     <p class="mt-8 text-center">
       <a
         href={`${localePath(locale, 'nuestro-equipo')}#equipo-nacional`}
-        class="inline-flex items-center gap-2 font-display font-semibold text-brand-red hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+        class="inline-flex items-center gap-2 font-display font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
       >
         {ui.ambassadorSeeTeam}
         <span aria-hidden="true">→</span>
