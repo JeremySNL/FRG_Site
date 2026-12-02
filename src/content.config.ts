@@ -70,6 +70,7 @@ const blockSchema = z.discriminatedUnion('type', [
   }),
   z.object({
     type: z.literal('programs'),
+    featured: z.boolean().optional(),
     title: z.string().optional(),
     intro: z.string().optional(),
     surface: z.boolean().optional(),

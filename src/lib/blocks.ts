@@ -81,6 +81,8 @@ export interface ProgramsBlock {
   intro?: string;
   /** Defaults to `true`. */
   surface?: boolean;
+  /** Paints the block as the dark brand band. Defaults to `false`. */
+  featured?: boolean;
   /** Slugs from the `programs` collection. */
   programs: string[];
 }

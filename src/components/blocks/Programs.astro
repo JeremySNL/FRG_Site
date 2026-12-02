@@ -26,12 +26,8 @@ const programs = allPrograms.filter((program) =>
   block.programs.includes(program.data.slug),
 );
 
-// The dark "featured" band on the home page is keyed to the title of the
-// programs block (theme migration debt). Both language variants must match,
-// until the block schema grows an explicit style option.
-const featured =
-  block.title === 'Programas que Transforman' ||
-  block.title === 'Programs that Transform';
+// The dark "featured" band of the home page is an explicit option of the block.
+const featured = block.featured === true;
 ---
 
 {programs.length > 0 && (

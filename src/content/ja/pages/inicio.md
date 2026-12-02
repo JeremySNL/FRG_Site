@@ -21,9 +21,8 @@ blocks:
         href: "/ja/donar/"
     cards:
       - type: "solidBlue"
-        title: "活動分野"
-        value: "10+"
-        text: "コミュニティの生活を向上させるための活動分野。"
+        title: "設立からの年数"
+        value: "20+"
       - type: "imageRed"
         title: "変革に参加する"
         text: "ボランティアとして参加し、私たちの取り組みに加わってください。"
@@ -37,9 +36,8 @@ blocks:
         image: "programs/educacion-y-formacion-ciudadana/cover.webp"
         imageAlt: "教育および市民教育プログラム"
       - type: "solidRed"
-        title: "私たちの使命"
-        text: "教育し、育成し、力を与えることで、真の変化を生み出す。"
-        href: "/ja/nosotros/"
+        title: "支援した人々"
+        value: "15,000+"
   - type: "imageText"
     title: "私たちについて"
     text: "Fundación Rosario Gatón (FRG)は、5大陸での活動展開を目指す非営利の人権および社会経済開発組織です。私たちは極度の貧困、社会的格差、飢餓を軽減し、ジェンダー暴力、テロ、人身売買、動物虐待を予防するためのパートナーシップを構築しています。また、最も脆弱な立場にある人々を支援し、社会的包摂、生活にふさわしい住まい、ミクロ経済、基本サービスへのアクセスを促進しています。"
@@ -59,6 +57,7 @@ blocks:
       - label: "訓練を受けた起業家"
         value: "300+"
   - type: "programs"
+    featured: true
     title: "人生を変えるプログラム"
     surface: false
     intro: "Fundación Rosario Gatónがコミュニティを変革し、人々の生活を変えるために実施しているプログラムをご覧ください。"
@@ -69,6 +68,12 @@ blocks:
       - "vivienda-digna-e-infraestructura-basica"
       - "apoyo-a-emprendimientos-y-microeconomia"
       - "inclusion-de-personas-con-discapacidad"
+  - type: "cta"
+    title: "寄付をする"
+    text: "あなたのサポートは、脆弱なコミュニティの教育、育成、エンパワーメントを継続するために不可欠です。"
+    buttons:
+      - label: "今すぐ寄付する"
+        href: "/ja/donar/"
   - type: "video"
     title: "Fundación Rosario Gatónについて知る"
     url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
@@ -97,7 +102,7 @@ blocks:
   - type: "ambassadors"
     title: "親善大使"
     intro: "Fundación Rosario Gatónの価値を五大陸で体現しています。すでに大陸全般の大使および各国の大使を擁しており、その他の役職は、自国から連帯と国際協力を推進したい方々に引き続き開かれています。"
-    surface: false
+    surface: true
     continents:
       - name: "アメリカ"
         continent: "america"
@@ -128,7 +133,7 @@ blocks:
   - type: "departments"
     title: "私たちの部門"
     intro: "Fundación Rosario Gatónの各分野と、それらを率いる人々。"
-    surface: true
+    surface: false
     areas:
       - name: "広報・コミュニケーション"
         area: "prensa"
@@ -153,7 +158,7 @@ blocks:
         description: "財団とその受益者の声を、世界各地域に届ける。"
   - type: "accordion"
     title: "よくある質問"
-    surface: false
+    surface: true
     items:
       - title: "Fundación Rosario Gatónとは何ですか？"
         text: "<p>持続可能な開発目標（SDGs）および国家開発戦略（END）に沿ったイニシアチブを推進し、人権と社会経済的発展のために活動する非営利団体です。</p>"

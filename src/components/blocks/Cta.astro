@@ -15,7 +15,13 @@ interface Props {
 
 const { block } = Astro.props;
 
-const isDonation = isDonationCta(block.title, block.text);
+// The links count too: the words of the title are only Spanish, a `/donar/`
+// link is in every locale.
+const isDonation = isDonationCta(
+  block.title,
+  block.text,
+  ...block.buttons.map((button) => button.href),
+);
 const band = isDonation
   ? 'bg-linear-to-br from-accent-hover to-[#9c1c0a]'
   : 'bg-linear-to-br from-accent to-[#1b2456]';

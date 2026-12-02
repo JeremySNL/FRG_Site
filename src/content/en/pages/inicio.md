@@ -21,9 +21,8 @@ blocks:
         href: "/en/donar/"
     cards:
       - type: "solidBlue"
-        title: "Areas of Action"
-        value: "10+"
-        text: "Lines of work to improve the lives of communities."
+        title: "Years since founding"
+        value: "20+"
       - type: "imageRed"
         title: "Join the Change"
         text: "Become a volunteer and take part in our initiatives."
@@ -37,9 +36,8 @@ blocks:
         image: "programs/educacion-y-formacion-ciudadana/cover.webp"
         imageAlt: "Education and civic training program"
       - type: "solidRed"
-        title: "Our Mission"
-        text: "Educate, train and empower to create real change."
-        href: "/en/nosotros/"
+        title: "People impacted"
+        value: "15,000+"
   - type: "imageText"
     title: "Who We Are"
     text: "Fundación Rosario Gatón (FRG) is a non-profit human rights and socioeconomic development organization working to establish a presence across all five continents. We forge partnerships to reduce extreme poverty, social inequality, and hunger, as well as to prevent gender-based violence, terrorism, human trafficking, and animal abuse. We also support the most vulnerable sectors by promoting inclusion, decent housing, microeconomics, and access to basic services."
@@ -59,6 +57,7 @@ blocks:
       - label: "Entrepreneurs trained"
         value: "300+"
   - type: "programs"
+    featured: true
     title: "Programs that Transform"
     surface: false
     intro: "Learn about the programs that Fundación Rosario Gatón implements to transform communities and change lives."
@@ -69,6 +68,12 @@ blocks:
       - "vivienda-digna-e-infraestructura-basica"
       - "apoyo-a-emprendimientos-y-microeconomia"
       - "inclusion-de-personas-con-discapacidad"
+  - type: "cta"
+    title: "Make Your Donation"
+    text: "Your support is vital to continue educating, training, and empowering vulnerable communities."
+    buttons:
+      - label: "Donate now"
+        href: "/en/donar/"
   - type: "video"
     title: "Meet Fundación Rosario Gatón"
     url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
@@ -97,7 +102,7 @@ blocks:
   - type: "ambassadors"
     title: "Goodwill Ambassadors"
     intro: "We represent the values of the Fundación Rosario Gatón on the five continents. We already have continental general ambassadors and national ambassadors; the remaining positions remain open to those who wish to promote solidarity and international cooperation from their country."
-    surface: false
+    surface: true
     continents:
       - name: "America"
         continent: "america"
@@ -128,7 +133,7 @@ blocks:
   - type: "departments"
     title: "Our Departments"
     intro: "The areas of the Fundación Rosario Gatón and the people who lead them."
-    surface: true
+    surface: false
     areas:
       - name: "Press and communications"
         area: "prensa"
@@ -153,7 +158,7 @@ blocks:
         description: "It carries the voice of the Foundation and its beneficiaries to the regions of the world."
   - type: "accordion"
     title: "Frequently Asked Questions"
-    surface: false
+    surface: true
     items:
       - title: "What is Fundación Rosario Gatón?"
         text: "<p>It is a non-profit organization that works for human rights and socioeconomic development, promoting initiatives aligned with the Sustainable Development Goals (SDGs) and the National Development Strategy (END).</p>"

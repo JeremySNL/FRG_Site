@@ -3,13 +3,17 @@
  * Volunteering & Donations split section.
  */
 import type { SplitCtaBlock } from '~/lib/blocks.ts';
+import { parseRoute } from '~/lib/locales.ts';
 import { mediaUrl } from '~/lib/site.ts';
+import { getUi } from '~/lib/ui.ts';
 
 interface Props {
   block: SplitCtaBlock;
 }
 
 const { block } = Astro.props;
+const { locale } = parseRoute(Astro.url.pathname);
+const ui = getUi(locale);
 ---
 
 <section class="py-16 md:py-24">
@@ -19,9 +23,9 @@ const { block } = Astro.props;
         <h2 class="text-display-md md:text-display-lg">{block.title}</h2>
       </div>
     )}
-    <div class="grid gap-6 lg:grid-cols-2">
+    <div class="grid gap-6 lg:grid-cols-5">
       <!-- Volunteer panel -->
-      <article class="group relative overflow-hidden rounded-3xl shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+      <article class="group relative overflow-hidden rounded-3xl shadow-xl lg:col-span-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
         <div class="absolute inset-0">
           {block.volunteer.image ? (
             <img
@@ -39,7 +43,7 @@ const { block } = Astro.props;
         <div class="relative flex h-full flex-col justify-between p-8 md:p-10">
           <div>
             <div class="mb-4 inline-flex items-center gap-2 rounded-pill bg-black/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white">
-              Voluntariado
+              {ui.splitCtaVolunteer}
             </div>
             <h3 class="text-display-sm md:text-display-md text-white">
               {block.volunteer.title}
@@ -59,7 +63,7 @@ const { block } = Astro.props;
       </article>
 
       <!-- Donate panel -->
-      <article class="group relative overflow-hidden rounded-3xl shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
+      <article class="group relative overflow-hidden rounded-3xl shadow-xl lg:col-span-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
         <div class="absolute inset-0">
           {block.donate.image ? (
             <img
@@ -77,7 +81,7 @@ const { block } = Astro.props;
         <div class="relative flex h-full flex-col justify-between p-8 md:p-10">
           <div>
             <div class="mb-4 inline-flex items-center gap-2 rounded-pill bg-black/30 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white">
-              Donaciones
+              {ui.splitCtaDonate}
             </div>
             <h3 class="text-display-sm md:text-display-md text-white">
               {block.donate.title}

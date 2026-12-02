@@ -21,9 +21,8 @@ blocks:
         href: "/zh-TW/donar/"
     cards:
       - type: "solidBlue"
-        title: "行動領域"
-        value: "10+"
-        text: "工作方向，以改善社區生活。"
+        title: "成立年數"
+        value: "20+"
       - type: "imageRed"
         title: "加入變革"
         text: "成為志工，參與我們的各項倡議。"
@@ -37,9 +36,8 @@ blocks:
         image: "programs/educacion-y-formacion-ciudadana/cover.webp"
         imageAlt: "教育與公民培力計畫"
       - type: "solidRed"
-        title: "我們的使命"
-        text: "教育、培力與賦權，創造真實改變。"
-        href: "/zh-TW/nosotros/"
+        title: "受惠人數"
+        value: "15,000+"
   - type: "imageText"
     title: "關於我們"
     text: "Fundación Rosario Gatón (FRG) 是一個非營利的人權與社會經濟發展組織，致力於在五大洲建立影響力。我們建立夥伴關係以減少極端貧窮、社會不平等和飢餓，並預防性別暴力、恐怖主義、人口販運和虐待動物。我們同時支持最弱勢的群體，推動包容性、有尊嚴的住房、微型經濟以及對基本服務的獲得。"
@@ -59,6 +57,7 @@ blocks:
       - label: "受過培訓的企業家"
         value: "300+"
   - type: "programs"
+    featured: true
     title: "轉化生命的計畫"
     surface: false
     intro: "了解 Fundación Rosario Gatón 執行的計畫，以轉化社區並改變生命。"
@@ -69,6 +68,12 @@ blocks:
       - "vivienda-digna-e-infraestructura-basica"
       - "apoyo-a-emprendimientos-y-microeconomia"
       - "inclusion-de-personas-con-discapacidad"
+  - type: "cta"
+    title: "進行捐款"
+    text: "您的支持對於持續教育、培訓和賦權弱勢社群至關重要。"
+    buttons:
+      - label: "立即捐款"
+        href: "/zh-TW/donar/"
   - type: "video"
     title: "認識 Fundación Rosario Gatón"
     url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
@@ -97,7 +102,7 @@ blocks:
   - type: "ambassadors"
     title: "親善大使"
     intro: "我們在五大洲代表 Fundación Rosario Gatón 的價值觀。我們已設有各大洲總大使與國家大使；其餘職位仍開放給希望從自己國家推動團結與國際合作的人士。"
-    surface: false
+    surface: true
     continents:
       - name: "美洲"
         continent: "america"
@@ -128,7 +133,7 @@ blocks:
   - type: "departments"
     title: "我們的部門"
     intro: "Fundación Rosario Gatón 的各領域及其負責人。"
-    surface: true
+    surface: false
     areas:
       - name: "新聞與傳播"
         area: "prensa"
@@ -153,7 +158,7 @@ blocks:
         description: "代表基金會及其受益者向世界各區域發聲。"
   - type: "accordion"
     title: "常見問題"
-    surface: false
+    surface: true
     items:
       - title: "什麼是 Fundación Rosario Gatón？"
         text: "<p>這是一個非營利組織，致力於人權與社會經濟發展，推動符合永續發展目標（SDGs）與國家發展戰略（END）的倡議。</p>"

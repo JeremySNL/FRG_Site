@@ -21,9 +21,8 @@ blocks:
         href: "/donar/"
     cards:
       - type: "solidBlue"
-        title: "Áreas de Acción"
-        value: "10+"
-        text: "Líneas de trabajo para mejorar la vida de las comunidades."
+        title: "Años de fundación"
+        value: "20+"
       - type: "imageRed"
         title: "Únete al Cambio"
         text: "Hazte voluntario y participa en nuestras iniciativas."
@@ -37,10 +36,8 @@ blocks:
         image: "programs/educacion-y-formacion-ciudadana/cover.webp"
         imageAlt: "Programa de educación y formación ciudadana"
       - type: "solidRed"
-        title: "Nuestra Misión"
-        text: "Educar, formar y empoderar para generar un cambio real."
-        href: "/nosotros/"
-
+        title: "Personas impactadas"
+        value: "15,000+"
   - type: "imageText"
     title: "¿Quiénes somos?"
     text: "La Fundación Rosario Gatón (FRG) es una organización de derechos humanos y desarrollo socioeconómico sin fines de lucro, que trabaja para tener presencia en los cinco continentes. Establecemos alianzas para disminuir la extrema pobreza, la desigualdad social y el hambre, así como prevenir la violencia de género, el terrorismo, la trata de personas y el maltrato a la fauna. Apoyamos también a los sectores más vulnerables, promoviendo inclusión, vivienda digna, microeconomía y acceso a servicios básicos."
@@ -60,6 +57,7 @@ blocks:
       - label: "Emprendedores capacitados"
         value: "300+"
   - type: "programs"
+    featured: true
     title: "Programas que Transforman"
     surface: false
     intro: "Conoce los programas que la Fundación Rosario Gatón ejecuta para transformar comunidades y cambiar vidas."
@@ -70,6 +68,12 @@ blocks:
       - "vivienda-digna-e-infraestructura-basica"
       - "apoyo-a-emprendimientos-y-microeconomia"
       - "inclusion-de-personas-con-discapacidad"
+  - type: "cta"
+    title: "Haz tu Donación"
+    text: "Tu apoyo es vital para seguir educando, formando y empoderando comunidades vulnerables."
+    buttons:
+      - label: "Donar ahora"
+        href: "/donar/"
   - type: "video"
     title: "Conoce la Fundación Rosario Gatón"
     url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
@@ -98,7 +102,7 @@ blocks:
   - type: "ambassadors"
     title: "Embajadores de Buena Voluntad"
     intro: "Representamos los valores de la Fundación Rosario Gatón en los cinco continentes. Ya contamos con embajadores generales continentales y con embajadores nacionales; los demás puestos siguen abiertos a quienes quieran promover la solidaridad y la cooperación internacional desde su país."
-    surface: false
+    surface: true
     # The people come from the `team` collection (continental and country
     # ambassadors, matched by `continent`). Only the vacant countries are kept
     # here: a vacancy is a country, not a person named "to be assigned".
@@ -132,7 +136,7 @@ blocks:
   - type: "departments"
     title: "Nuestros Departamentos"
     intro: "Las áreas de la Fundación Rosario Gatón y las personas que las dirigen."
-    surface: true
+    surface: false
     # The people come from the `team` collection (`group: direccion`, matched by
     # `area`). Only the heading and the description of each department live here.
     areas:
@@ -159,7 +163,7 @@ blocks:
         description: "Lleva la voz de la Fundación y de sus beneficiarios ante las regiones del mundo."
   - type: "accordion"
     title: "Preguntas Frecuentes"
-    surface: false
+    surface: true
     items:
       - title: "¿Qué es la Fundación Rosario Gatón?"
         text: "<p>Es una organización sin fines de lucro que trabaja por los derechos humanos y el desarrollo socioeconómico, promoviendo iniciativas alineadas con los Objetivos de Desarrollo Sostenible (ODS) y la Estrategia Nacional de Desarrollo (END).</p>"
