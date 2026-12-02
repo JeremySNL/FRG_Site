@@ -7,24 +7,24 @@
  * `continent` matches the one the block names. The block itself only holds the
  * headings and the open countries.
  *
- * The section has to stay short, so each continent is one compact row for its
- * continental ambassador, one scrolling strip for its country ambassadors and
- * the open seats as chips. The full list lives on the team page, which the
- * closing link points to. Vacancies are data (`openCountries`) and render as
- * chips that lead to the volunteering form instead of one card per empty seat;
- * a continent with nothing to show is skipped instead of leaving an empty
- * heading.
- *
- * A continent can combine the three states at once: a continental ambassador,
- * country ambassadors and open countries. When the first country ambassadors
- * arrive, the strip is already there and only the data changes.
+ * The section has to stay short: the world map shows where the ambassadors
+ * are, and each continent is one row with its continental ambassador, how many
+ * country ambassadors it has and the open seats as chips. The full list lives
+ * on the team page, which the count and the closing link point to. Vacancies
+ * are data (`openCountries`) and render as chips that lead to the volunteering
+ * form instead of one card per empty seat; a continent with nothing to show is
+ * skipped instead of leaving an empty heading.
  */
 import type { AmbassadorsBlock } from '~/lib/blocks.ts';
+import { sectionClass } from '~/lib/blocks.ts';
 import { getTeam } from '~/lib/content.ts';
 import { localePath, parseRoute } from '~/lib/locales.ts';
 import { groupTeam } from '~/lib/team.ts';
 import { getUi } from '~/lib/ui.ts';
 import { mediaUrl } from '~/lib/site.ts';
+import type { MapCountry, MapState } from '~/lib/world-map.ts';
+import { findCountry } from '~/lib/world-map.ts';
+import AmbassadorMap from './AmbassadorMap.astro';
 
 interface Props {
   block: AmbassadorsBlock;
@@ -65,19 +65,6 @@ function generalRole(person: Person): string {
 }
 
 /**
- * The line under the name: the role plus where the person serves. A role such
- * as "Embajador de Buena Voluntad en Camerún" already names the country, so
- * the place is only appended when the role does not contain it.
- */
-function roleLine(person: Person): string {
-  const place = person.data.country;
-  const role = person.data.role;
-  const placeInRole = role && place && role.toLowerCase().includes(place.toLowerCase());
-
-  return [role, placeInRole ? undefined : place].filter(Boolean).join(' · ');
-}
-
-/**
  * Where a vacancy chip sends the reader: the volunteering form, with the
  * country already written into the message.
  */
@@ -102,9 +89,33 @@ const continents = block.continents
       continent.ambassadors.length > 0 ||
       continent.openCountries.length > 0,
   );
+
+/**
+ * Where the ambassadors are: the countries of the team documents plus the open
+ * seats of the block. A country with a continental and a national ambassador
+ * shows as continental, and a filled seat is never also shown as open.
+ */
+const mapped = new Map<
+  string,
+  { country: MapCountry; state: MapState; label: string }
+>();
+function mark(name: string | undefined, state: MapState): void {
+  const country = name ? findCountry(name, locale) : undefined;
+  if (!name || !country) return;
+  mapped.set(country.iso, { country, state, label: name });
+}
+for (const continent of block.continents) {
+  for (const name of continent.openCountries) mark(name, 'open');
+}
+for (const person of team.filter((member) => member.data.group === 'nacional')) {
+  mark(person.data.country, 'national');
+}
+for (const person of team.filter((member) => member.data.group === 'continental')) {
+  mark(person.data.country, 'continental');
+}
 ---
 
-<section id="continentes" class="bg-white py-16 md:py-24">
+<section id="continentes" class={sectionClass(block.surface)}>
   <div class="container-site">
     {(block.title || block.intro) && (
       <div class="mb-10 max-w-3xl">
@@ -117,136 +128,96 @@ const continents = block.continents
       </div>
     )}
 
+    {mapped.size > 0 && (
+      <AmbassadorMap locale={locale} countries={[...mapped.values()]} />
+    )}
+
     <div class="divide-y divide-brand-navy/15 border-y border-brand-navy/15">
       {continents.map((continent) => (
         <article
           id={`continente-${continent.name.toLowerCase().replace(/\s+/g, '-')}`}
-          class="scroll-mt-28 py-8"
+          class="scroll-mt-28 py-6"
         >
-          <header class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <span class="h-1.5 w-12 shrink-0 bg-accent" aria-hidden="true" />
+          <div class="grid items-center gap-x-8 gap-y-4 lg:grid-cols-[12rem_minmax(0,1fr)_auto]">
             <h3 class="text-display-sm md:text-display-md">{continent.name}</h3>
-            {!continent.general && (
-              <span class="rounded-full border border-dashed border-brand-navy/40 px-3 py-1 text-xs font-semibold tracking-wide text-brand-navy/70 uppercase">
-                {ui.ambassadorGeneralOpen}
-              </span>
-            )}
-          </header>
 
-          {/* The continental ambassador: one compact row, no repeated blurb. */}
-          {continent.general && (
-            <div class="flex items-center gap-4 rounded-2xl border-2 border-brand-navy bg-white p-4 shadow-md md:gap-6 md:p-5">
-              {continent.general.data.image ? (
-                <img
-                  src={mediaUrl(continent.general.data.image)}
-                  alt={continent.general.data.imageAlt ?? continent.general.data.name}
-                  loading="lazy"
-                  decoding="async"
-                  class="size-20 shrink-0 rounded-full object-cover shadow-md ring-4 ring-brand-navy md:size-24"
-                />
-              ) : (
-                <div class="flex size-20 shrink-0 items-center justify-center rounded-full bg-brand-navy/10 shadow-md ring-4 ring-brand-navy md:size-24">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 24 24"
-                    class="size-10 fill-brand-navy"
-                  >
-                    <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-3.33 0-10 1.67-10 5v1h20v-1c0-3.33-6.67-5-10-5Z" />
-                  </svg>
-                </div>
-              )}
-              <div class="min-w-0">
-                <div class="mb-2 inline-flex items-center gap-2 bg-brand-navy px-3 py-1.5 text-xs font-bold tracking-[0.15em] text-white uppercase">
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 20 20"
-                    class="size-3.5 fill-current"
-                  >
-                    <path d="M10 2 12.09 7.26H18l-4.545 3.3L15.545 16 10 12.7 4.455 16l1.09-5.44L1 7.26h5.91L10 2Z" />
-                  </svg>
-                  {generalRole(continent.general)}
-                </div>
-                <h4 class="font-display text-xl font-semibold text-brand-navy md:text-2xl">
-                  {continent.general.data.name}
-                </h4>
-                {continent.general.data.country && (
-                  <p class="text-base font-medium text-accent">
-                    {continent.general.data.country}
-                  </p>
+            {continent.general ? (
+              <div class="flex items-center gap-4">
+                {continent.general.data.image ? (
+                  <img
+                    src={mediaUrl(continent.general.data.image)}
+                    alt={continent.general.data.imageAlt ?? continent.general.data.name}
+                    loading="lazy"
+                    decoding="async"
+                    class="size-16 shrink-0 rounded-full object-cover ring-2 ring-brand-navy"
+                  />
+                ) : (
+                  <div class="flex size-16 shrink-0 items-center justify-center rounded-full bg-brand-navy/10 ring-2 ring-brand-navy">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      class="size-8 fill-brand-navy"
+                    >
+                      <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-3.33 0-10 1.67-10 5v1h20v-1c0-3.33-6.67-5-10-5Z" />
+                    </svg>
+                  </div>
                 )}
-              </div>
-            </div>
-          )}
-
-          {/*
-              Country/area ambassadors: one strip that scrolls sideways once the
-              cards no longer fit. It is focusable so keyboard users can scroll
-              it with the arrow keys.
-            */}
-          {continent.ambassadors.length > 0 && (
-            <div
-              role="region"
-              aria-label={`${ui.ambassadorAreaHeading} · ${continent.name}`}
-              tabindex="0"
-              data-scroll-strip
-              class="scroll-strip -mx-4 mt-4 flex snap-x snap-proximity gap-3 overflow-x-auto px-4 pt-1 pb-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red md:-mx-0 md:px-0"
-            >
-              {continent.ambassadors.map((ambassador) => (
-                <article class="w-44 shrink-0 snap-start rounded-xl border-2 border-brand-navy bg-white p-3 text-center shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-red hover:shadow-md">
-                  {ambassador.data.image ? (
-                    <img
-                      src={mediaUrl(ambassador.data.image)}
-                      alt={ambassador.data.imageAlt ?? ambassador.data.name}
-                      loading="lazy"
-                      decoding="async"
-                      class="mx-auto mb-2 size-14 rounded-full object-cover ring-2 ring-brand-navy"
-                    />
-                  ) : (
-                    <div class="mx-auto mb-2 flex size-14 items-center justify-center rounded-full bg-brand-navy/10 ring-2 ring-brand-navy">
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 24 24"
-                        class="size-7 fill-brand-navy"
-                      >
-                        <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-3.33 0-10 1.67-10 5v1h20v-1c0-3.33-6.67-5-10-5Z" />
-                      </svg>
-                    </div>
-                  )}
-                  <h5 class="font-display text-sm leading-snug font-semibold text-brand-navy">
-                    {ambassador.data.name}
-                  </h5>
-                  {roleLine(ambassador) && (
-                    <p class="mt-1 text-xs leading-snug font-medium text-accent">
-                      {roleLine(ambassador)}
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-accent">
+                    {generalRole(continent.general)}
+                  </p>
+                  <h4 class="font-display text-lg font-semibold text-brand-navy md:text-xl">
+                    {continent.general.data.name}
+                  </h4>
+                  {continent.general.data.country && (
+                    <p class="text-sm text-secondary">
+                      {continent.general.data.country}
                     </p>
                   )}
-                </article>
-              ))}
-            </div>
-          )}
+                </div>
+              </div>
+            ) : (
+              <p class="text-sm font-medium text-brand-navy/70">
+                {ui.ambassadorGeneralOpen}
+              </p>
+            )}
+
+            {continent.ambassadors.length > 0 && (
+              <a
+                href={`${localePath(locale, 'nuestro-equipo')}#equipo-nacional`}
+                class="inline-flex items-center gap-2 font-display text-base font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {ui.ambassadorCountryCount.replace(
+                  '{count}',
+                  String(continent.ambassadors.length),
+                )}
+                <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
 
           {/*
               Open countries. Each chip opens the volunteering form with that
-              country already written in the message, so the twenty-four empty
-              seats work as an invitation instead of looking unfinished.
+              country already written in the message, so the empty seats work
+              as an invitation instead of looking unfinished.
             */}
           {continent.openCountries.length > 0 && (
-            <div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-3 rounded-2xl border border-dashed border-brand-navy/30 bg-surface px-4 py-4 md:px-6">
-              <span class="font-display text-xs font-bold tracking-[0.15em] text-brand-navy/80 uppercase">
+            <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-3">
+              <span class="font-display text-sm font-semibold text-brand-navy/80">
                 {ui.ambassadorVacancies}
               </span>
               {continent.openCountries.map((country) => (
                 <a
                   href={vacancyHref(continent.name, country)}
                   aria-label={ui.ambassadorVacancyCta.replace('{country}', country)}
-                  class="rounded-full border border-brand-navy/25 bg-white px-3 py-1 text-sm text-brand-navy transition-colors hover:border-brand-red hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+                  class="rounded-full border border-brand-navy/25 bg-white px-3 py-1 text-sm text-brand-navy transition-colors hover:border-accent-hover hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {country}
                 </a>
               ))}
               <a
                 href={vacancyHref(continent.name)}
-                class="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red sm:ml-auto"
+                class="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:ml-auto"
               >
                 {ui.ambassadorVacancyCtaGeneric}
                 <span aria-hidden="true">→</span>
@@ -260,7 +231,7 @@ const continents = block.continents
     <p class="mt-8 text-center">
       <a
         href={`${localePath(locale, 'nuestro-equipo')}#equipo-nacional`}
-        class="inline-flex items-center gap-2 font-display font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+        class="inline-flex items-center gap-2 font-display font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {ui.ambassadorSeeTeam}
         <span aria-hidden="true">→</span>
@@ -268,42 +239,3 @@ const continents = block.continents
     </p>
   </div>
 </section>
-
-<style>
-  /* Edges fade only on the side that still has cards to reveal. */
-  .scroll-strip {
-    --fade-left: 0px;
-    --fade-right: 0px;
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 var(--fade-left),
-      #000 calc(100% - var(--fade-right)),
-      transparent
-    );
-  }
-  .scroll-strip[data-more-left] {
-    --fade-left: 2rem;
-  }
-  .scroll-strip[data-more-right] {
-    --fade-right: 2rem;
-  }
-</style>
-
-<script>
-  // Tells each strip which sides still hide cards, so the CSS above can hint
-  // that it scrolls. Without JavaScript the strip simply shows no fade.
-  function track(strip: HTMLElement) {
-    const update = () => {
-      const max = strip.scrollWidth - strip.clientWidth;
-      strip.toggleAttribute('data-more-left', strip.scrollLeft > 2);
-      strip.toggleAttribute('data-more-right', max - strip.scrollLeft > 2);
-    };
-
-    update();
-    strip.addEventListener('scroll', update, { passive: true });
-    new ResizeObserver(update).observe(strip);
-  }
-
-  document.querySelectorAll<HTMLElement>('[data-scroll-strip]').forEach(track);
-</script>

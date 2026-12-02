@@ -1,0 +1,109 @@
+---
+/**
+ * World map of the goodwill ambassadors.
+ *
+ * Each country is one of three states: a continental ambassador, a national
+ * ambassador or an open seat. The map is decoration for the lists below it
+ * (every name is also written there), so the countries carry a `<title>` for
+ * a hover but the figure is not a second way to navigate.
+ */
+import type { MapState } from '~/lib/world-map.ts';
+import { worldMap } from '~/lib/world-map.ts';
+import type { MapCountry } from '~/lib/world-map.ts';
+import { getUi } from '~/lib/ui.ts';
+import type { Locale } from '~/lib/locales.ts';
+
+interface Props {
+  locale: Locale;
+  countries: { country: MapCountry; state: MapState; label: string }[];
+}
+
+const { locale, countries } = Astro.props;
+const ui = getUi(locale);
+
+const lit = new Set(countries.map((entry) => entry.country.iso));
+/** Every country that is not highlighted, drawn as one path. */
+const land = worldMap.countries
+  .filter((country) => !lit.has(country.iso))
+  .map((country) => country.d)
+  .join('');
+
+const fills: Record<MapState, string> = {
+  continental: 'fill-brand-navy-strong',
+  national: 'fill-accent/75',
+  open: 'fill-[url(#ambassador-open)]',
+};
+
+/** Draw the strongest state last, so its borders are never covered. */
+const order: MapState[] = ['open', 'national', 'continental'];
+const sorted = [...countries].sort(
+  (a, b) => order.indexOf(a.state) - order.indexOf(b.state),
+);
+
+const legend: { state: MapState; label: string }[] = [
+  { state: 'continental', label: ui.ambassadorMapContinental },
+  { state: 'national', label: ui.ambassadorMapNational },
+  { state: 'open', label: ui.ambassadorMapOpen },
+];
+---
+
+<figure class="mb-12">
+  <svg
+    viewBox={`0 0 ${worldMap.width} ${worldMap.height}`}
+    role="img"
+    aria-label={ui.ambassadorMapLabel}
+    class="h-auto w-full"
+  >
+    <defs>
+      <pattern
+        id="ambassador-open"
+        width="4"
+        height="4"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(45)"
+      >
+        <rect width="4" height="4" class="fill-tint-strong"></rect>
+        <rect width="1.4" height="4" class="fill-accent"></rect>
+      </pattern>
+    </defs>
+    <path d={land} class="fill-tint-strong stroke-white" stroke-width="0.5"></path>
+    {sorted.map(({ country, state, label }) => (
+      <>
+        <path d={country.d} class={`${fills[state]} stroke-white`} stroke-width="0.5">
+          <title>{label}</title>
+        </path>
+        {country.marker && (
+          <circle
+            cx={country.marker[0]}
+            cy={country.marker[1]}
+            r="3.5"
+            class={`${fills[state]} stroke-white`}
+            stroke-width="0.8"
+          >
+            <title>{label}</title>
+          </circle>
+        )}
+      </>
+    ))}
+  </svg>
+
+  <figcaption class="mt-4">
+    <ul class="flex flex-wrap gap-x-8 gap-y-3 text-base font-medium text-brand-navy">
+      {legend.map(({ state, label }) => (
+        <li class="flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            class:list={[
+              'inline-block size-5 rounded-sm',
+              state === 'continental' && 'bg-brand-navy-strong',
+              state === 'national' && 'bg-accent/75',
+              state === 'open' &&
+                'border-accent/60 border bg-[repeating-linear-gradient(45deg,var(--color-tint-strong)_0_3px,var(--color-accent)_3px_4px)]',
+            ]}
+          ></span>
+          {label}
+        </li>
+      ))}
+    </ul>
+  </figcaption>
+</figure>

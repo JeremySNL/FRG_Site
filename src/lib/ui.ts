@@ -53,6 +53,21 @@ export interface UiStrings {
   ambassadorVacancyCta: string;
   /** Closing call to action of the vacancy row. */
   ambassadorVacancyCtaGeneric: string;
+  /** Accessible name of the world map of the ambassadors. */
+  ambassadorMapLabel: string;
+  /** Legend of the world map: country with a continental ambassador. */
+  ambassadorMapContinental: string;
+  /** Legend of the world map: country with a national ambassador. */
+  ambassadorMapNational: string;
+  /** Legend of the world map: country whose seat is still open. */
+  ambassadorMapOpen: string;
+  /** Row of a continent: how many country ambassadors it has; `{count}` is the number. */
+  ambassadorCountryCount: string;
+  /** Card of a department: how many people lead it; `{count}` is the number. */
+  departmentPeople: string;
+  /** Badges of the volunteering / donation panels of the split call to action. */
+  splitCtaVolunteer: string;
+  splitCtaDonate: string;
   /** Contact page: contact details card. */
   contactInfoTitle: string;
   contactEmailLabel: string;
