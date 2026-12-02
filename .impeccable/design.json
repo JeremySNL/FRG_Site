@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: Fundación Rosario Gatón",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Deep Institutional Indigo", "canonical": "#273272", "tonalRamp": ["#0F1647", "#16205C", "#1E2A68", "#273272", "#4A5693", "#7C86B8", "#B4BAD6", "#E3EBFF"] },
+      "brand-red": { "role": "secondary", "displayName": "Rich Brand Red", "canonical": "#CE2610", "tonalRamp": ["#6B1308", "#8E1A0A", "#B01F0C", "#CE2610", "#E0553F", "#EB8978", "#F5BFB4", "#FFF2F0"] },
+      "primary": { "role": "tertiary", "displayName": "Sky Blue", "canonical": "#6EC1E4", "tonalRamp": ["#1F5870", "#2B7494", "#3F94BB", "#6EC1E4", "#8DD0EA", "#ADDEF0", "#CFEBF7", "#EAF6FB"] },
+      "tint": { "role": "neutral", "displayName": "Blue Tint", "canonical": "#F1F5FF", "tonalRamp": ["#2C2C2C", "#54595F", "#8A90A8", "#B9C3E0", "#D3DDF5", "#E3EBFF", "#F1F5FF", "#F8F8F8"] }
+    },
+    "typographyMeta": {
+      "display-2xl": { "displayName": "Display 2XL", "purpose": "Home hero title on desktop." },
+      "display-lg": { "displayName": "Display LG", "purpose": "Section and hero titles." },
+      "body": { "displayName": "Body", "purpose": "Running text in Poppins." },
+      "button": { "displayName": "Button", "purpose": "All actions, Outfit 500." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 4px 6px -1px rgba(0,0,0,0.05)", "purpose": "Cards at rest." },
+      { "name": "card-hover", "value": "0 20px 25px -5px rgba(39,50,114,0.15)", "purpose": "Link cards on hover." },
+      { "name": "button", "value": "0 1px 2px rgba(39,50,114,0.2)", "purpose": "Primary and donate buttons." }
+    ],
+    "motion": [
+      { "name": "ui", "value": "200ms all", "purpose": "Button state transitions." },
+      { "name": "card", "value": "300ms all", "purpose": "Card lift on hover." },
+      { "name": "image-zoom", "value": "500ms transform", "purpose": "Bento photo zoom." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default non-donation action.",
+      "html": "<button class=\"ds-btn-primary\">Unirse</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#273272;color:#fff;border:0;border-radius:9999px;padding:16px 32px;font-family:'Outfit Variable',system-ui,sans-serif;font-size:16px;font-weight:500;box-shadow:0 1px 2px rgba(39,50,114,.2);transition:all .2s}.ds-btn-primary:hover{background:#CE2610;box-shadow:0 4px 6px rgba(206,38,16,.3)}.ds-btn-primary:focus-visible{outline:2px solid #273272;outline-offset:2px}"
+    },
+    {
+      "name": "Donate Button",
+      "kind": "button",
+      "refersTo": "button-donate",
+      "description": "The donation action, always red.",
+      "html": "<button class=\"ds-btn-donate\">Donar ahora</button>",
+      "css": ".ds-btn-donate{display:inline-flex;align-items:center;justify-content:center;background:#CE2610;color:#fff;border:0;border-radius:9999px;padding:16px 32px;font-family:'Outfit Variable',system-ui,sans-serif;font-size:16px;font-weight:500;box-shadow:0 1px 2px rgba(206,38,16,.3);transition:all .2s}.ds-btn-donate:hover{background:#B01F0C}.ds-btn-donate:focus-visible{outline:2px solid #273272;outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on light backgrounds.",
+      "html": "<button class=\"ds-btn-outline\">Saber más</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#273272;border:1px solid #273272;border-radius:9999px;padding:16px 32px;font-family:'Outfit Variable',system-ui,sans-serif;font-size:16px;font-weight:500;transition:all .2s}.ds-btn-outline:hover{background:#273272;color:#fff}.ds-btn-outline:focus-visible{outline:2px solid #273272;outline-offset:2px}"
+    },
+    {
+      "name": "Content Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White card with indigo hairline and lift on hover.",
+      "html": "<article class=\"ds-card\"><h3>Programas que Transforman</h3><p>Conoce los programas que ejecutamos en cada comunidad.</p></article>",
+      "css": ".ds-card{background:#fff;border:1px solid rgba(39,50,114,.1);border-radius:16px;padding:24px;box-shadow:0 4px 6px -1px rgba(0,0,0,.05);transition:all .3s;font-family:Poppins,system-ui,sans-serif;color:#2C2C2C}.ds-card h3{font-family:'Outfit Variable',system-ui,sans-serif;font-weight:600;font-size:20px;color:#201D1A;margin:0 0 8px}.ds-card p{margin:0;line-height:1.6}.ds-card:hover{transform:translateY(-4px);border-color:rgba(39,50,114,.4);box-shadow:0 20px 25px -5px rgba(39,50,114,.15)}"
+    },
+    {
+      "name": "Bento Card",
+      "kind": "custom",
+      "refersTo": "bento-card-navy",
+      "description": "Hero overlap card, solid navy variant.",
+      "html": "<article class=\"ds-bento\"><p class=\"ds-bento-v\">10+</p><h3>Áreas de Acción</h3><p>Líneas de trabajo para mejorar la vida de las comunidades.</p></article>",
+      "css": ".ds-bento{background:#16205C;color:#fff;border-radius:24px;padding:32px;box-shadow:0 20px 25px -5px rgba(22,32,92,.4);transition:all .3s;font-family:Poppins,system-ui,sans-serif}.ds-bento:hover{transform:translateY(-8px)}.ds-bento-v{font-family:'Outfit Variable',system-ui,sans-serif;font-weight:600;font-size:42px;line-height:1.1;margin:0}.ds-bento h3{font-family:'Outfit Variable',system-ui,sans-serif;font-size:20px;font-weight:600;margin:8px 0 0}.ds-bento p:last-child{font-size:14px;line-height:1.6;margin:8px 0 0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Puente Institucional",
+    "overview": "The system connects a serious institution to the people it serves. Deep indigo carries authority and continuity; a single hot red marks the moments where a visitor is asked to act.",
+    "keyCharacteristics": [
+      "Indigo for authority, red for action; the pair is the brand.",
+      "Blue-tinted off-whites and gradient washes instead of flat white bands.",
+      "Pill buttons, 16px to 24px corner radii on cards.",
+      "Elevation that responds to hover (lift plus accent-tinted shadow).",
+      "Multilingual by default: layouts must absorb longer French text and CJK scripts."
+    ],
+    "rules": [
+      { "name": "The One Warm Voice Rule", "body": "Red is reserved for action (donate, hover, solid red card). Never use it as decoration on a screen that already has a red action.", "section": "colors" },
+      { "name": "The Anti-White Rule", "body": "Alternate section backgrounds among white, tint, sweep, dawn and blush instead of repeating plain white bands.", "section": "colors" },
+      { "name": "The Display Is Outfit Rule", "body": "Headings and buttons are Outfit; everything read in a paragraph is Poppins.", "section": "typography" },
+      { "name": "The Lift-On-Intent Rule", "body": "Cards lift only on hover or focus of an interactive target; static content cards do not move.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use indigo (#273272) for every non-donation action and red (#CE2610) only for donation and hover.",
+      "Do put text over photography only under a navy or red veil (80 to 90% opacity gradient).",
+      "Do alternate section bands (white, tint, sweep, dawn, blush) to keep pages from reading as plain white.",
+      "Do keep every interactive element's visible focus ring and prefers-reduced-motion handling.",
+      "Do test layouts in French, Japanese and Traditional Chinese, not only Spanish.",
+      "Do change tokens in design/tokens.ts and src/styles/global.css together."
+    ],
+    "donts": [
+      "Don't use sky blue (#6EC1E4) for text on white; it fails contrast.",
+      "Don't use melodramatic, tear-jerking or victim-framing photography; show work and dignity.",
+      "Don't introduce square-cornered containers or non-pill buttons.",
+      "Don't add a second warm accent next to the donate button.",
+      "Don't invent stats, testimonials or partners in content."
+    ]
+  }
+}
