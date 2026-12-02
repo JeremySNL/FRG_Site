@@ -203,6 +203,9 @@ export interface CtaBlock {
   title: string;
   text?: string;
   buttons: Link[];
+  /** A photo on the right half of the band (below the text on a phone). */
+  image?: string;
+  imageAlt?: string;
   /** Defaults to `false` — the accent card pops more on white. */
   surface?: boolean;
 }

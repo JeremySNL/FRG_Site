@@ -11,7 +11,7 @@ noAutoTranslate: false
 blocks:
   - type: "heroBento"
     title: "Fundación Rosario Gatón (FRG)"
-    text: "Trabajamos por un mundo más justo, humano y sostenible. Nuestra misión es educar, formar y empoderar a los ciudadanos para que se conviertan en agentes de cambio, capaces de transformar su entorno familiar y comunitario mediante iniciativas productivas y sostenibles."
+    text: "Más de 20 años educando, formando y empoderando personas para que transformen su entorno con iniciativas productivas y sostenibles."
     backgroundImage: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
     buttons:
       - label: "Unirse"
@@ -19,12 +19,6 @@ blocks:
       - label: "Donar ahora"
         href: "/donar/"
     cards:
-      - type: "imageIndigo"
-        title: "Únete al Cambio"
-        text: "Hazte voluntario y participa en nuestras iniciativas."
-        href: "/voluntariado/"
-        image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
-        imageAlt: "Voluntarios entregando alimentos a familias"
       - type: "imageBlue"
         title: "Proyectos que Transforman"
         text: "Conoce los programas que ejecutamos en cada comunidad."
@@ -63,10 +57,14 @@ blocks:
       - "inclusion-de-personas-con-discapacidad"
   - type: "cta"
     title: "Haz tu Donación"
-    text: "Tu apoyo es vital para seguir educando, formando y empoderando comunidades vulnerables."
+    text: "Más de 125 viviendas mejoradas o construidas y 300 emprendedores capacitados: tu aporte permite que este trabajo continúe."
+    image: "programs/vivienda-digna-e-infraestructura-basica/cover.webp"
+    imageAlt: "Programa de vivienda digna e infraestructura básica"
     buttons:
       - label: "Donar ahora"
         href: "/donar/"
+      - label: "¡Únete hoy!"
+        href: "/voluntariado/"
   - type: "video"
     title: "Conoce la Fundación Rosario Gatón"
     url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
@@ -74,16 +72,10 @@ blocks:
     title: "Últimas Noticias y Publicaciones"
     surface: true
     limit: 3
-  - type: "cta"
-    title: "Únete como Voluntario"
-    text: "Forma parte de nuestra red de colaboradores y transforma vidas junto a nosotros."
-    buttons:
-      - label: "¡Únete hoy!"
-        href: "/voluntariado/"
   - type: "ambassadors"
     title: "Embajadores de Buena Voluntad"
     intro: "Representamos los valores de la Fundación Rosario Gatón en los cinco continentes. Ya contamos con embajadores generales continentales y con embajadores nacionales; los demás puestos siguen abiertos a quienes quieran promover la solidaridad y la cooperación internacional desde su país."
-    surface: true
+    surface: false
     # The people come from the `team` collection (continental and country
     # ambassadors, matched by `continent`). Only the vacant countries are kept
     # here: a vacancy is a country, not a person named "to be assigned".

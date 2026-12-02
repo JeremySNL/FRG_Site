@@ -11,7 +11,7 @@ noAutoTranslate: false
 blocks:
   - type: "heroBento"
     title: "Fundación Rosario Gatón (FRG)"
-    text: "私たちは、より公正で、人間味があり、持続可能な世界の実現を目指しています。私たちの使命は、市民が変革の担い手となるよう教育、育成、エンパワーメントを行い、生産的かつ持続可能なイニシアチブを通じて家庭や地域社会の環境を変革できるようにすることです。"
+    text: "20年以上にわたり、人々が生産的で持続可能な取り組みを通じて身近な環境を変えていけるよう、教育・研修・エンパワーメントを行ってきました。"
     backgroundImage: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
     buttons:
       - label: "参加する"
@@ -19,12 +19,6 @@ blocks:
       - label: "今すぐ寄付する"
         href: "/ja/donar/"
     cards:
-      - type: "imageIndigo"
-        title: "変革に参加する"
-        text: "ボランティアとして参加し、私たちの取り組みに加わってください。"
-        href: "/ja/voluntariado/"
-        image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
-        imageAlt: "家族に食料を届けるボランティア"
       - type: "imageBlue"
         title: "社会を変えるプロジェクト"
         text: "各コミュニティで実施しているプログラムをご覧ください。"
@@ -63,10 +57,14 @@ blocks:
       - "inclusion-de-personas-con-discapacidad"
   - type: "cta"
     title: "寄付をする"
-    text: "あなたのサポートは、脆弱なコミュニティの教育、育成、エンパワーメントを継続するために不可欠です。"
+    text: "125戸以上の住宅を建設・改善し、300人以上の起業家を育成しました。あなたの寄付がこの活動を支えます。"
+    image: "programs/vivienda-digna-e-infraestructura-basica/cover.webp"
+    imageAlt: "適切な住居と基本インフラのプログラム"
     buttons:
       - label: "今すぐ寄付する"
         href: "/ja/donar/"
+      - label: "今すぐ参加！"
+        href: "/ja/voluntariado/"
   - type: "video"
     title: "Fundación Rosario Gatónについて知る"
     url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
@@ -74,16 +72,10 @@ blocks:
     title: "最新ニュースと出版物"
     surface: true
     limit: 3
-  - type: "cta"
-    title: "ボランティアとして参加する"
-    text: "私たちの協力者ネットワークの一員となり、私たちと共に人々の人生を変えましょう。"
-    buttons:
-      - label: "今すぐ参加！"
-        href: "/ja/voluntariado/"
   - type: "ambassadors"
     title: "親善大使"
     intro: "Fundación Rosario Gatónの価値を五大陸で体現しています。すでに大陸全般の大使および各国の大使を擁しており、その他の役職は、自国から連帯と国際協力を推進したい方々に引き続き開かれています。"
-    surface: true
+    surface: false
     continents:
       - name: "アメリカ"
         continent: "america"

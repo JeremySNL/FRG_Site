@@ -11,7 +11,7 @@ noAutoTranslate: false
 blocks:
   - type: "heroBento"
     title: "Fundación Rosario Gatón (FRG)"
-    text: "Nous œuvrons pour un monde plus juste, humain et durable. Notre mission est d'éduquer, de former et d'autonomiser les citoyens afin qu'ils deviennent des agents de changement, capables de transformer leur environnement familial et communautaire grâce à des initiatives productives et durables."
+    text: "Depuis plus de 20 ans, nous éduquons, formons et responsabilisons les personnes afin qu'elles transforment leur environnement grâce à des initiatives productives et durables."
     backgroundImage: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
     buttons:
       - label: "Rejoindre"
@@ -19,12 +19,6 @@ blocks:
       - label: "Faire un don"
         href: "/fr/donar/"
     cards:
-      - type: "imageIndigo"
-        title: "Rejoignez le changement"
-        text: "Devenez volontaire et participez à nos initiatives."
-        href: "/fr/voluntariado/"
-        image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
-        imageAlt: "Volontaires distribuant des aliments aux familles"
       - type: "imageBlue"
         title: "Des projets qui transforment"
         text: "Découvrez les programmes que nous mettons en œuvre dans chaque communauté."
@@ -63,10 +57,14 @@ blocks:
       - "inclusion-de-personas-con-discapacidad"
   - type: "cta"
     title: "Faites un don"
-    text: "Votre soutien est essentiel pour continuer à éduquer, former et autonomiser les communautés vulnérables."
+    text: "Plus de 125 logements construits ou améliorés et 300 entrepreneurs formés : votre don permet de poursuivre ce travail."
+    image: "programs/vivienda-digna-e-infraestructura-basica/cover.webp"
+    imageAlt: "Programme de logement digne et d'infrastructures de base"
     buttons:
       - label: "Faire un don"
         href: "/fr/donar/"
+      - label: "Rejoignez-nous !"
+        href: "/fr/voluntariado/"
   - type: "video"
     title: "Découvrez la Fundación Rosario Gatón"
     url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
@@ -74,16 +72,10 @@ blocks:
     title: "Dernières actualités et publications"
     surface: true
     limit: 3
-  - type: "cta"
-    title: "Devenez bénévole"
-    text: "Rejoignez notre réseau de collaborateurs et transformez des vies à nos côtés."
-    buttons:
-      - label: "Rejoignez-nous !"
-        href: "/fr/voluntariado/"
   - type: "ambassadors"
     title: "Ambassadeurs de Bonne Volonté"
     intro: "Nous représentons les valeurs de la Fundación Rosario Gatón sur les cinq continents. Nous disposons déjà d'ambassadeurs généraux continentaux et d'ambassadeurs nationaux ; les autres postes restent ouverts à ceux qui souhaitent promouvoir la solidarité et la coopération internationale depuis leur pays."
-    surface: true
+    surface: false
     continents:
       - name: "Amérique"
         continent: "america"

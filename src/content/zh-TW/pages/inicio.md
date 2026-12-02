@@ -11,7 +11,7 @@ noAutoTranslate: false
 blocks:
   - type: "heroBento"
     title: "Fundación Rosario Gatón (FRG)"
-    text: "我們致力於建立一個更公義、更有愛心且永續的世界。我們的使命是教育、培訓並賦能公民，使其成為改變的推動者，能夠透過生產性和永續的倡議，轉變其家庭與社區環境。"
+    text: "20 多年來，我們致力於教育、培訓並賦能人們，透過具生產力且永續的倡議改變他們所處的環境。"
     backgroundImage: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
     buttons:
       - label: "加入我們"
@@ -19,12 +19,6 @@ blocks:
       - label: "立即捐款"
         href: "/zh-TW/donar/"
     cards:
-      - type: "imageIndigo"
-        title: "加入變革"
-        text: "成為志工，參與我們的各項倡議。"
-        href: "/zh-TW/voluntariado/"
-        image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
-        imageAlt: "志工向家庭分發食物"
       - type: "imageBlue"
         title: "轉變人心的專案"
         text: "了解我們在各社區執行的計畫。"
@@ -63,10 +57,14 @@ blocks:
       - "inclusion-de-personas-con-discapacidad"
   - type: "cta"
     title: "進行捐款"
-    text: "您的支持對於持續教育、培訓和賦權弱勢社群至關重要。"
+    text: "已建造或改善超過 125 戶住宅，並培訓超過 300 位創業者：您的捐款讓這項工作得以持續。"
+    image: "programs/vivienda-digna-e-infraestructura-basica/cover.webp"
+    imageAlt: "尊嚴住房與基礎建設計畫"
     buttons:
       - label: "立即捐款"
         href: "/zh-TW/donar/"
+      - label: "立即加入！"
+        href: "/zh-TW/voluntariado/"
   - type: "video"
     title: "認識 Fundación Rosario Gatón"
     url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
@@ -74,16 +72,10 @@ blocks:
     title: "最新消息與出版品"
     surface: true
     limit: 3
-  - type: "cta"
-    title: "加入志工"
-    text: "成為我們的合作夥伴網路，與我們一同改變生命。"
-    buttons:
-      - label: "立即加入！"
-        href: "/zh-TW/voluntariado/"
   - type: "ambassadors"
     title: "親善大使"
     intro: "我們在五大洲代表 Fundación Rosario Gatón 的價值觀。我們已設有各大洲總大使與國家大使；其餘職位仍開放給希望從自己國家推動團結與國際合作的人士。"
-    surface: true
+    surface: false
     continents:
       - name: "美洲"
         continent: "america"

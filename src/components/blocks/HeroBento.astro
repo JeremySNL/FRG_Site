@@ -24,8 +24,8 @@ interface Tone {
 
 /** Columns of the card grid by number of cards, so a short row is not left with holes. */
 const columns: Record<number, string> = {
-  1: 'lg:max-w-md',
-  2: 'lg:max-w-3xl',
+  1: 'lg:max-w-xl',
+  2: 'lg:grid-cols-2',
   3: 'lg:grid-cols-3',
   4: 'lg:grid-cols-4',
 };
@@ -39,12 +39,12 @@ const tones: Record<HeroBentoBlock['cards'][number]['type'], Tone> = {
   },
   imageIndigo: {
     surface: '',
-    overlay: 'from-accent/90 to-brand-navy/90',
+    overlay: 'from-accent/95 via-accent/65 to-accent/10',
     fallback: 'from-accent to-brand-navy',
   },
   imageBlue: {
     surface: '',
-    overlay: 'from-brand-navy/90 to-brand-navy-strong/90',
+    overlay: 'from-brand-navy/90 via-brand-navy/45 to-transparent',
     fallback: 'from-brand-navy to-brand-navy-strong',
   },
 };
@@ -103,7 +103,8 @@ const tones: Record<HeroBentoBlock['cards'][number]['type'], Tone> = {
   <div class="container-site relative -mt-20 pb-16 md:-mt-28 md:pb-24">
     <div
       class:list={[
-        'grid gap-4 sm:grid-cols-2',
+        'grid gap-4',
+        block.cards.length > 1 && 'sm:grid-cols-2',
         columns[block.cards.length] ?? columns[4],
       ]}
     >
@@ -131,10 +132,15 @@ const tones: Record<HeroBentoBlock['cards'][number]['type'], Tone> = {
                     class={`h-full w-full bg-gradient-to-br ${tone.fallback ?? ''}`}
                   ></div>
                 )}
-                <div class={`absolute inset-0 bg-gradient-to-br ${tone.overlay}`}></div>
+                <div class={`absolute inset-0 bg-gradient-to-t ${tone.overlay}`}></div>
               </div>
             )}
-            <div class="relative p-6 md:p-8">
+            <div
+              class:list={[
+                'relative p-6 md:p-8',
+                tone.overlay && 'flex min-h-60 flex-col justify-end',
+              ]}
+            >
               {card.value && (
                 <p class="font-display text-display-md md:text-display-lg text-white">
                   {card.value}

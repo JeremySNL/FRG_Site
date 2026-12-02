@@ -11,7 +11,7 @@ noAutoTranslate: false
 blocks:
   - type: "heroBento"
     title: "Fundación Rosario Gatón (FRG)"
-    text: "We work for a fairer, more humane, and sustainable world. Our mission is to educate, train, and empower citizens so they become agents of change, capable of transforming their family and community environments through productive and sustainable initiatives."
+    text: "For more than 20 years, we have been educating, training and empowering people to transform their communities through productive and sustainable initiatives."
     backgroundImage: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
     buttons:
       - label: "Join"
@@ -19,12 +19,6 @@ blocks:
       - label: "Donate now"
         href: "/en/donar/"
     cards:
-      - type: "imageIndigo"
-        title: "Join the Change"
-        text: "Become a volunteer and take part in our initiatives."
-        href: "/en/voluntariado/"
-        image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
-        imageAlt: "Volunteers delivering food to families"
       - type: "imageBlue"
         title: "Projects that Transform"
         text: "Discover the programs we carry out in each community."
@@ -63,10 +57,14 @@ blocks:
       - "inclusion-de-personas-con-discapacidad"
   - type: "cta"
     title: "Make Your Donation"
-    text: "Your support is vital to continue educating, training, and empowering vulnerable communities."
+    text: "More than 125 homes built or improved and 300 entrepreneurs trained: your gift keeps this work going."
+    image: "programs/vivienda-digna-e-infraestructura-basica/cover.webp"
+    imageAlt: "Decent housing and basic infrastructure program"
     buttons:
       - label: "Donate now"
         href: "/en/donar/"
+      - label: "Join today!"
+        href: "/en/voluntariado/"
   - type: "video"
     title: "Meet Fundación Rosario Gatón"
     url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
@@ -74,16 +72,10 @@ blocks:
     title: "Latest News and Publications"
     surface: true
     limit: 3
-  - type: "cta"
-    title: "Join as a Volunteer"
-    text: "Be part of our network of collaborators and transform lives alongside us."
-    buttons:
-      - label: "Join today!"
-        href: "/en/voluntariado/"
   - type: "ambassadors"
     title: "Goodwill Ambassadors"
     intro: "We represent the values of the Fundación Rosario Gatón on the five continents. We already have continental general ambassadors and national ambassadors; the remaining positions remain open to those who wish to promote solidarity and international cooperation from their country."
-    surface: true
+    surface: false
     continents:
       - name: "America"
         continent: "america"

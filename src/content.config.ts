@@ -174,6 +174,8 @@ const blockSchema = z.discriminatedUnion('type', [
     title: z.string(),
     text: z.string().optional(),
     buttons: z.array(linkSchema).default([]),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
     surface: z.boolean().optional(),
   }),
   z.object({
