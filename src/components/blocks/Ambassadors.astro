@@ -14,9 +14,12 @@
  * are data (`openCountries`) and render as chips that lead to the volunteering
  * form instead of one card per empty seat; a continent with nothing to show is
  * skipped instead of leaving an empty heading.
+ *
+ * It is always a navy band, whatever `surface` says: it is the page's second
+ * strong beat after the programs, and the only way to break the long run of
+ * light sections in the lower half.
  */
 import type { AmbassadorsBlock } from '~/lib/blocks.ts';
-import { sectionClass } from '~/lib/blocks.ts';
 import { getTeam } from '~/lib/content.ts';
 import { localePath, parseRoute } from '~/lib/locales.ts';
 import { groupTeam } from '~/lib/team.ts';
@@ -115,15 +118,15 @@ for (const person of team.filter((member) => member.data.group === 'continental'
 }
 ---
 
-<section id="continentes" class={sectionClass(block.surface)}>
+<section id="continentes" class="bg-brand-navy py-16 md:py-24">
   <div class="container-site">
     {(block.title || block.intro) && (
       <div class="mb-10 max-w-3xl">
         {block.title && (
-          <h2 class="text-display-md md:text-display-lg">{block.title}</h2>
+          <h2 class="text-display-md md:text-display-lg text-white">{block.title}</h2>
         )}
         {block.intro && (
-          <p class="mt-4 text-lg leading-relaxed text-secondary">{block.intro}</p>
+          <p class="mt-4 text-lg leading-relaxed text-white/85">{block.intro}</p>
         )}
       </div>
     )}
@@ -132,14 +135,14 @@ for (const person of team.filter((member) => member.data.group === 'continental'
       <AmbassadorMap locale={locale} countries={[...mapped.values()]} />
     )}
 
-    <div class="divide-y divide-brand-navy/15 border-y border-brand-navy/15">
+    <div class="divide-y divide-white/15 border-y border-white/15">
       {continents.map((continent) => (
         <article
           id={`continente-${continent.name.toLowerCase().replace(/\s+/g, '-')}`}
           class="scroll-mt-28 py-6"
         >
           <div class="grid items-center gap-x-8 gap-y-4 lg:grid-cols-[12rem_minmax(0,1fr)_auto]">
-            <h3 class="text-display-sm md:text-display-md">{continent.name}</h3>
+            <h3 class="text-display-sm md:text-display-md text-white">{continent.name}</h3>
 
             {continent.general ? (
               <div class="flex items-center gap-4">
@@ -149,35 +152,35 @@ for (const person of team.filter((member) => member.data.group === 'continental'
                     alt={continent.general.data.imageAlt ?? continent.general.data.name}
                     loading="lazy"
                     decoding="async"
-                    class="size-16 shrink-0 rounded-full object-cover ring-2 ring-brand-navy"
+                    class="size-16 shrink-0 rounded-full object-cover ring-2 ring-white"
                   />
                 ) : (
-                  <div class="flex size-16 shrink-0 items-center justify-center rounded-full bg-brand-navy/10 ring-2 ring-brand-navy">
+                  <div class="flex size-16 shrink-0 items-center justify-center rounded-full bg-white/10 ring-2 ring-white">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
-                      class="size-8 fill-brand-navy"
+                      class="size-8 fill-white"
                     >
                       <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-3.33 0-10 1.67-10 5v1h20v-1c0-3.33-6.67-5-10-5Z" />
                     </svg>
                   </div>
                 )}
                 <div class="min-w-0">
-                  <p class="text-sm font-medium text-accent">
+                  <p class="text-sm font-medium text-primary">
                     {generalRole(continent.general)}
                   </p>
-                  <h4 class="font-display text-lg font-semibold text-brand-navy md:text-xl">
+                  <h4 class="font-display text-lg font-semibold text-white md:text-xl">
                     {continent.general.data.name}
                   </h4>
                   {continent.general.data.country && (
-                    <p class="text-sm text-secondary">
+                    <p class="text-sm text-white/70">
                       {continent.general.data.country}
                     </p>
                   )}
                 </div>
               </div>
             ) : (
-              <p class="text-sm font-medium text-brand-navy/70">
+              <p class="text-sm font-medium text-white/70">
                 {ui.ambassadorGeneralOpen}
               </p>
             )}
@@ -185,7 +188,7 @@ for (const person of team.filter((member) => member.data.group === 'continental'
             {continent.ambassadors.length > 0 && (
               <a
                 href={`${localePath(locale, 'nuestro-equipo')}#equipo-nacional`}
-                class="inline-flex items-center gap-2 font-display text-base font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                class="inline-flex items-center gap-2 font-display text-base font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {ui.ambassadorCountryCount.replace(
                   '{count}',
@@ -203,21 +206,21 @@ for (const person of team.filter((member) => member.data.group === 'continental'
             */}
           {continent.openCountries.length > 0 && (
             <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-3">
-              <span class="font-display text-sm font-semibold text-brand-navy/80">
+              <span class="font-display text-sm font-semibold text-white/80">
                 {ui.ambassadorVacancies}
               </span>
               {continent.openCountries.map((country) => (
                 <a
                   href={vacancyHref(continent.name, country)}
                   aria-label={ui.ambassadorVacancyCta.replace('{country}', country)}
-                  class="rounded-full border border-brand-navy/25 bg-white px-3 py-1 text-sm text-brand-navy transition-colors hover:border-accent-hover hover:text-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  class="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-sm text-white transition-colors hover:border-white hover:bg-white hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {country}
                 </a>
               ))}
               <a
                 href={vacancyHref(continent.name)}
-                class="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:ml-auto"
+                class="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:ml-auto"
               >
                 {ui.ambassadorVacancyCtaGeneric}
                 <span aria-hidden="true">→</span>
@@ -231,7 +234,7 @@ for (const person of team.filter((member) => member.data.group === 'continental'
     <p class="mt-8 text-center">
       <a
         href={`${localePath(locale, 'nuestro-equipo')}#equipo-nacional`}
-        class="inline-flex items-center gap-2 font-display font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        class="inline-flex items-center gap-2 font-display font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {ui.ambassadorSeeTeam}
         <span aria-hidden="true">→</span>
