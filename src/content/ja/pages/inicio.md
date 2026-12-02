@@ -58,9 +58,6 @@ blocks:
         value: "125+"
       - label: "訓練を受けた起業家"
         value: "300+"
-  - type: "video"
-    title: "Fundación Rosario Gatónについて知る"
-    url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
   - type: "programs"
     title: "人生を変えるプログラム"
     surface: false
@@ -72,6 +69,9 @@ blocks:
       - "vivienda-digna-e-infraestructura-basica"
       - "apoyo-a-emprendimientos-y-microeconomia"
       - "inclusion-de-personas-con-discapacidad"
+  - type: "video"
+    title: "Fundación Rosario Gatónについて知る"
+    url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
   - type: "latestPosts"
     title: "最新ニュースと出版物"
     surface: true
@@ -84,16 +84,16 @@ blocks:
       button:
         label: "今すぐ参加！"
         href: "/ja/voluntariado/"
-      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
-      imageAlt: "ボランティア"
+      image: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
+      imageAlt: "木陰に集まった子どもたちと家族のコミュニティに向かう、財団のボランティアの後ろ姿。"
     donate:
       title: "寄付をする"
       text: "あなたのサポートは、脆弱なコミュニティの教育、育成、エンパワーメントを継続するために不可欠です。"
       button:
         label: "今すぐ寄付する"
         href: "/ja/donar/"
-      image: "photos/2019-01-23-se-reune-con-el-embajador-de-guatemala-para-fortalecer/01.webp"
-      imageAlt: "寄付"
+      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/08.webp"
+      imageAlt: "財団の受益者が食料の入った袋を受け取っている様子。"
   - type: "ambassadors"
     title: "親善大使"
     intro: "Fundación Rosario Gatónの価値を五大陸で体現しています。すでに大陸全般の大使および各国の大使を擁しており、その他の役職は、自国から連帯と国際協力を推進したい方々に引き続き開かれています。"

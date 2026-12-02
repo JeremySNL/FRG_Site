@@ -58,9 +58,6 @@ blocks:
         value: "125+"
       - label: "Entrepreneurs formés"
         value: "300+"
-  - type: "video"
-    title: "Découvrez la Fundación Rosario Gatón"
-    url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
   - type: "programs"
     title: "Des programmes qui transforment"
     surface: false
@@ -72,6 +69,9 @@ blocks:
       - "vivienda-digna-e-infraestructura-basica"
       - "apoyo-a-emprendimientos-y-microeconomia"
       - "inclusion-de-personas-con-discapacidad"
+  - type: "video"
+    title: "Découvrez la Fundación Rosario Gatón"
+    url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
   - type: "latestPosts"
     title: "Dernières actualités et publications"
     surface: true
@@ -84,16 +84,16 @@ blocks:
       button:
         label: "Rejoignez-nous !"
         href: "/fr/voluntariado/"
-      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
-      imageAlt: "Bénévoles"
+      image: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
+      imageAlt: "Un bénévole de la Fondation de dos face à une communauté d'enfants et de familles réunie sous les arbres."
     donate:
       title: "Faites un don"
       text: "Votre soutien est essentiel pour continuer à éduquer, former et autonomiser les communautés vulnérables."
       button:
         label: "Faire un don"
         href: "/fr/donar/"
-      image: "photos/2019-01-23-se-reune-con-el-embajador-de-guatemala-para-fortalecer/01.webp"
-      imageAlt: "Dons"
+      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/08.webp"
+      imageAlt: "Des bénéficiaires de la Fondation reçoivent un sac de nourriture."
   - type: "ambassadors"
     title: "Ambassadeurs de Bonne Volonté"
     intro: "Nous représentons les valeurs de la Fundación Rosario Gatón sur les cinq continents. Nous disposons déjà d'ambassadeurs généraux continentaux et d'ambassadeurs nationaux ; les autres postes restent ouverts à ceux qui souhaitent promouvoir la solidarité et la coopération internationale depuis leur pays."

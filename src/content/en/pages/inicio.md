@@ -58,9 +58,6 @@ blocks:
         value: "125+"
       - label: "Entrepreneurs trained"
         value: "300+"
-  - type: "video"
-    title: "Meet Fundación Rosario Gatón"
-    url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
   - type: "programs"
     title: "Programs that Transform"
     surface: false
@@ -72,6 +69,9 @@ blocks:
       - "vivienda-digna-e-infraestructura-basica"
       - "apoyo-a-emprendimientos-y-microeconomia"
       - "inclusion-de-personas-con-discapacidad"
+  - type: "video"
+    title: "Meet Fundación Rosario Gatón"
+    url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
   - type: "latestPosts"
     title: "Latest News and Publications"
     surface: true
@@ -84,16 +84,16 @@ blocks:
       button:
         label: "Join today!"
         href: "/en/voluntariado/"
-      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
-      imageAlt: "Volunteers"
+      image: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
+      imageAlt: "A Foundation volunteer seen from behind facing a community of children and families gathered under the trees."
     donate:
       title: "Make Your Donation"
       text: "Your support is vital to continue educating, training, and empowering vulnerable communities."
       button:
         label: "Donate now"
         href: "/en/donar/"
-      image: "photos/2019-01-23-se-reune-con-el-embajador-de-guatemala-para-fortalecer/01.webp"
-      imageAlt: "Donations"
+      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/08.webp"
+      imageAlt: "Foundation beneficiaries receive a bag of food."
   - type: "ambassadors"
     title: "Goodwill Ambassadors"
     intro: "We represent the values of the Fundación Rosario Gatón on the five continents. We already have continental general ambassadors and national ambassadors; the remaining positions remain open to those who wish to promote solidarity and international cooperation from their country."

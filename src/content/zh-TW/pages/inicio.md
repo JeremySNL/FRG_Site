@@ -58,9 +58,6 @@ blocks:
         value: "125+"
       - label: "受過培訓的企業家"
         value: "300+"
-  - type: "video"
-    title: "認識 Fundación Rosario Gatón"
-    url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
   - type: "programs"
     title: "轉化生命的計畫"
     surface: false
@@ -72,6 +69,9 @@ blocks:
       - "vivienda-digna-e-infraestructura-basica"
       - "apoyo-a-emprendimientos-y-microeconomia"
       - "inclusion-de-personas-con-discapacidad"
+  - type: "video"
+    title: "認識 Fundación Rosario Gatón"
+    url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
   - type: "latestPosts"
     title: "最新消息與出版品"
     surface: true
@@ -84,16 +84,16 @@ blocks:
       button:
         label: "立即加入！"
         href: "/zh-TW/voluntariado/"
-      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
-      imageAlt: "志工"
+      image: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
+      imageAlt: "基金會志工背對鏡頭，面向聚集在樹下的孩童與家庭社區。"
     donate:
       title: "進行捐款"
       text: "您的支持對於持續教育、培訓和賦權弱勢社群至關重要。"
       button:
         label: "立即捐款"
         href: "/zh-TW/donar/"
-      image: "photos/2019-01-23-se-reune-con-el-embajador-de-guatemala-para-fortalecer/01.webp"
-      imageAlt: "捐款"
+      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/08.webp"
+      imageAlt: "基金會受助者領取一袋食物。"
   - type: "ambassadors"
     title: "親善大使"
     intro: "我們在五大洲代表 Fundación Rosario Gatón 的價值觀。我們已設有各大洲總大使與國家大使；其餘職位仍開放給希望從自己國家推動團結與國際合作的人士。"

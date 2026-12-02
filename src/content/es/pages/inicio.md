@@ -59,9 +59,6 @@ blocks:
         value: "125+"
       - label: "Emprendedores capacitados"
         value: "300+"
-  - type: "video"
-    title: "Conoce la Fundación Rosario Gatón"
-    url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
   - type: "programs"
     title: "Programas que Transforman"
     surface: false
@@ -73,6 +70,9 @@ blocks:
       - "vivienda-digna-e-infraestructura-basica"
       - "apoyo-a-emprendimientos-y-microeconomia"
       - "inclusion-de-personas-con-discapacidad"
+  - type: "video"
+    title: "Conoce la Fundación Rosario Gatón"
+    url: "https://www.youtube.com/watch?v=xFp8-2GVoH8"
   - type: "latestPosts"
     title: "Últimas Noticias y Publicaciones"
     surface: true
@@ -85,16 +85,16 @@ blocks:
       button:
         label: "¡Únete hoy!"
         href: "/voluntariado/"
-      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
-      imageAlt: "Voluntarios"
+      image: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
+      imageAlt: "Un voluntario de la Fundación de espaldas frente a una comunidad de niños y familias reunida bajo los árboles."
     donate:
       title: "Haz tu Donación"
       text: "Tu apoyo es vital para seguir educando, formando y empoderando comunidades vulnerables."
       button:
         label: "Donar ahora"
         href: "/donar/"
-      image: "photos/2019-01-23-se-reune-con-el-embajador-de-guatemala-para-fortalecer/01.webp"
-      imageAlt: "Donaciones"
+      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/08.webp"
+      imageAlt: "Beneficiarios de la Fundación reciben una bolsa de alimentos."
   - type: "ambassadors"
     title: "Embajadores de Buena Voluntad"
     intro: "Representamos los valores de la Fundación Rosario Gatón en los cinco continentes. Ya contamos con embajadores generales continentales y con embajadores nacionales; los demás puestos siguen abiertos a quienes quieran promover la solidaridad y la cooperación internacional desde su país."
