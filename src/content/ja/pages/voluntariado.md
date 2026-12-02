@@ -35,7 +35,7 @@ blocks:
     title: "詳細情報"
     surface: true
     items:
-      - title: "(809) 290-2255"
+      - title: "(829) 649-3189"
         icon: "phone"
         text: ""
       - title: "info@fundacionrosariogaton.org"

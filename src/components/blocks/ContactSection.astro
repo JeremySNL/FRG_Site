@@ -14,6 +14,11 @@ interface Props {
 
 const { block, locale } = Astro.props;
 const ui = getUi(locale);
+
+// The visible number is free text; dial it in international form. A bare
+// 10-digit number is a North American (+1, Dominican) one.
+const phoneDigits = block.phone?.replace(/[^0-9+]/g, '') ?? '';
+const phoneHref = /^\d{10}$/.test(phoneDigits) ? `+1${phoneDigits}` : phoneDigits;
 ---
 
 <section class="bg-brand-navy py-16 md:py-24">
@@ -77,7 +82,7 @@ const ui = getUi(locale);
                 </span>
                 <div>
                   <p class="font-semibold text-brand-navy">{ui.contactPhoneLabel}</p>
-                  <a href={`tel:${block.phone}`} class="text-accent hover:underline">
+                  <a href={`tel:${phoneHref}`} class="text-accent hover:underline">
                     {block.phone}
                   </a>
                 </div>

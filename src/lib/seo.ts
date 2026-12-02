@@ -79,7 +79,7 @@ export function organizationSchema(): Record<string, unknown> {
     url: site.url,
     description: site.mission,
     email: site.email,
-    telephone: site.phone,
+    telephone: site.phoneE164,
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.address.street,

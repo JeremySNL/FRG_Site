@@ -22,11 +22,12 @@ export const site = {
   url: 'https://fundacionrosariogaton.org',
 
   email: 'info@fundacionrosariogaton.org',
-  /** Header telephone number. */
-  phone: '(809) 290-2255',
-  /** Header + footer WhatsApp number, digits only (for wa.me links). */
+  /** The foundation's only number: it takes calls and WhatsApp messages. */
+  phone: '(829) 649-3189',
+  /** The same number in international format, for `tel:` links and JSON-LD. */
+  phoneE164: '+18296493189',
+  /** The same number, digits only (for wa.me links). */
   whatsapp: '18296493189',
-  whatsappDisplay: '(829) 649-3189',
 
   address: {
     street: 'C/ Castillo Esq. 27 de Febrero, Edificio Plaza Park, 2do. Nivel',

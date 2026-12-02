@@ -155,7 +155,7 @@ const year = new Date().getFullYear();
           </li>
           <li>
             <a
-              href={`tel:${site.phone.replace(/[^0-9+]/g, '')}`}
+              href={`tel:${site.phoneE164}`}
               class="transition-colors hover:text-white"
             >
               {site.phone}
@@ -168,7 +168,7 @@ const year = new Date().getFullYear();
               target="_blank"
               class="transition-colors hover:text-white"
             >
-              WhatsApp {site.whatsappDisplay}
+              WhatsApp
             </a>
           </li>
         </ul>

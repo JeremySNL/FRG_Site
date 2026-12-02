@@ -171,8 +171,8 @@ blocks:
     title: "聯絡我們"
     intro: "如果您有任何疑問、想了解更多關於我們計畫的資訊、希望與我們合作，或是單純想與我們聯繫，我們都非常樂意聆聽您的心聲。"
     email: "info@fundacionrosariogaton.org"
-    phone: "+1 (829) 649-3189"
-    address: "República Dominicana"
+    phone: "(829) 649-3189"
+    address: "C/ Castillo Esq. 27 de Febrero, Edificio Plaza Park 2do. Nivel, SFM, República Dominicana"
     form: "contact"
     surface: true
 ---

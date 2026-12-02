@@ -36,7 +36,7 @@ const TITLE_EXCEPTIONS = new Set([
 ]);
 
 /** Contact data that must survive every locale byte-identical, per page. */
-const CONTACT = ['(809) 290-2255', 'info@fundacionrosariogaton.org'];
+const CONTACT = ['(829) 649-3189', 'info@fundacionrosariogaton.org'];
 const CONTACTO_CONTACT = ['(829) 649-3189', 'info@fundacionrosariogaton.org'];
 
 /** Per-page contact data that must survive every locale byte-identical. */
