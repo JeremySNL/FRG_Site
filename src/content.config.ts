@@ -234,7 +234,7 @@ const blockSchema = z.discriminatedUnion('type', [
     buttons: z.array(linkSchema).default([]),
     cards: z.array(
       z.object({
-        type: z.enum(['solidBlue', 'imageRed', 'imageBlue', 'solidRed']),
+        type: z.enum(['solidBlue', 'solidIndigo', 'imageBlue', 'imageIndigo']),
         title: z.string(),
         value: z.string().optional(),
         text: z.string().optional(),

@@ -12,18 +12,14 @@ blocks:
   - type: "heroBento"
     title: "Fundación Rosario Gatón (FRG)"
     text: "Trabajamos por un mundo más justo, humano y sostenible. Nuestra misión es educar, formar y empoderar a los ciudadanos para que se conviertan en agentes de cambio, capaces de transformar su entorno familiar y comunitario mediante iniciativas productivas y sostenibles."
-    backgroundImage: "pages/site/01.webp"
-    backgroundImageAlt: "Fundación Rosario Gatón"
+    backgroundImage: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
     buttons:
       - label: "Unirse"
         href: "/voluntariado/"
       - label: "Donar ahora"
         href: "/donar/"
     cards:
-      - type: "solidBlue"
-        title: "Años de fundación"
-        value: "20+"
-      - type: "imageRed"
+      - type: "imageIndigo"
         title: "Únete al Cambio"
         text: "Hazte voluntario y participa en nuestras iniciativas."
         href: "/voluntariado/"
@@ -35,9 +31,6 @@ blocks:
         href: "/programas-y-proyectos/"
         image: "programs/educacion-y-formacion-ciudadana/cover.webp"
         imageAlt: "Programa de educación y formación ciudadana"
-      - type: "solidRed"
-        title: "Personas impactadas"
-        value: "15,000+"
   - type: "imageText"
     title: "¿Quiénes somos?"
     text: "La Fundación Rosario Gatón (FRG) es una organización de derechos humanos y desarrollo socioeconómico sin fines de lucro, que trabaja para tener presencia en los cinco continentes. Establecemos alianzas para disminuir la extrema pobreza, la desigualdad social y el hambre, así como prevenir la violencia de género, el terrorismo, la trata de personas y el maltrato a la fauna. Apoyamos también a los sectores más vulnerables, promoviendo inclusión, vivienda digna, microeconomía y acceso a servicios básicos."
@@ -81,24 +74,12 @@ blocks:
     title: "Últimas Noticias y Publicaciones"
     surface: true
     limit: 3
-  - type: "splitCta"
-    title: "Voluntariado y Donaciones"
-    volunteer:
-      title: "Únete como Voluntario"
-      text: "Forma parte de nuestra red de colaboradores y transforma vidas junto a nosotros."
-      button:
-        label: "¡Únete hoy!"
+  - type: "cta"
+    title: "Únete como Voluntario"
+    text: "Forma parte de nuestra red de colaboradores y transforma vidas junto a nosotros."
+    buttons:
+      - label: "¡Únete hoy!"
         href: "/voluntariado/"
-      image: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
-      imageAlt: "Un voluntario de la Fundación de espaldas frente a una comunidad de niños y familias reunida bajo los árboles."
-    donate:
-      title: "Haz tu Donación"
-      text: "Tu apoyo es vital para seguir educando, formando y empoderando comunidades vulnerables."
-      button:
-        label: "Donar ahora"
-        href: "/donar/"
-      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/08.webp"
-      imageAlt: "Beneficiarios de la Fundación reciben una bolsa de alimentos."
   - type: "ambassadors"
     title: "Embajadores de Buena Voluntad"
     intro: "Representamos los valores de la Fundación Rosario Gatón en los cinco continentes. Ya contamos con embajadores generales continentales y con embajadores nacionales; los demás puestos siguen abiertos a quienes quieran promover la solidaridad y la cooperación internacional desde su país."

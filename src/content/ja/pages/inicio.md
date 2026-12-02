@@ -12,18 +12,14 @@ blocks:
   - type: "heroBento"
     title: "Fundación Rosario Gatón (FRG)"
     text: "私たちは、より公正で、人間味があり、持続可能な世界の実現を目指しています。私たちの使命は、市民が変革の担い手となるよう教育、育成、エンパワーメントを行い、生産的かつ持続可能なイニシアチブを通じて家庭や地域社会の環境を変革できるようにすることです。"
-    backgroundImage: "pages/site/01.webp"
-    backgroundImageAlt: "Fundación Rosario Gatón"
+    backgroundImage: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
     buttons:
       - label: "参加する"
         href: "/ja/voluntariado/"
       - label: "今すぐ寄付する"
         href: "/ja/donar/"
     cards:
-      - type: "solidBlue"
-        title: "設立からの年数"
-        value: "20+"
-      - type: "imageRed"
+      - type: "imageIndigo"
         title: "変革に参加する"
         text: "ボランティアとして参加し、私たちの取り組みに加わってください。"
         href: "/ja/voluntariado/"
@@ -35,9 +31,6 @@ blocks:
         href: "/ja/programas-y-proyectos/"
         image: "programs/educacion-y-formacion-ciudadana/cover.webp"
         imageAlt: "教育および市民教育プログラム"
-      - type: "solidRed"
-        title: "支援した人々"
-        value: "15,000+"
   - type: "imageText"
     title: "私たちについて"
     text: "Fundación Rosario Gatón (FRG)は、5大陸での活動展開を目指す非営利の人権および社会経済開発組織です。私たちは極度の貧困、社会的格差、飢餓を軽減し、ジェンダー暴力、テロ、人身売買、動物虐待を予防するためのパートナーシップを構築しています。また、最も脆弱な立場にある人々を支援し、社会的包摂、生活にふさわしい住まい、ミクロ経済、基本サービスへのアクセスを促進しています。"
@@ -81,24 +74,12 @@ blocks:
     title: "最新ニュースと出版物"
     surface: true
     limit: 3
-  - type: "splitCta"
-    title: "ボランティア・寄付"
-    volunteer:
-      title: "ボランティアとして参加する"
-      text: "私たちの協力者ネットワークの一員となり、私たちと共に人々の人生を変えましょう。"
-      button:
-        label: "今すぐ参加！"
+  - type: "cta"
+    title: "ボランティアとして参加する"
+    text: "私たちの協力者ネットワークの一員となり、私たちと共に人々の人生を変えましょう。"
+    buttons:
+      - label: "今すぐ参加！"
         href: "/ja/voluntariado/"
-      image: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
-      imageAlt: "木陰に集まった子どもたちと家族のコミュニティに向かう、財団のボランティアの後ろ姿。"
-    donate:
-      title: "寄付をする"
-      text: "あなたのサポートは、脆弱なコミュニティの教育、育成、エンパワーメントを継続するために不可欠です。"
-      button:
-        label: "今すぐ寄付する"
-        href: "/ja/donar/"
-      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/08.webp"
-      imageAlt: "財団の受益者が食料の入った袋を受け取っている様子。"
   - type: "ambassadors"
     title: "親善大使"
     intro: "Fundación Rosario Gatónの価値を五大陸で体現しています。すでに大陸全般の大使および各国の大使を擁しており、その他の役職は、自国から連帯と国際協力を推進したい方々に引き続き開かれています。"

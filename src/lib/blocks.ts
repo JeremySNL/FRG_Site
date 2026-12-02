@@ -291,7 +291,7 @@ export interface HeroBentoBlock {
   backgroundImageAlt?: string;
   buttons: Link[];
   cards: Array<{
-    type: 'solidBlue' | 'imageRed' | 'imageBlue' | 'solidRed';
+    type: 'solidBlue' | 'solidIndigo' | 'imageBlue' | 'imageIndigo';
     title: string;
     value?: string;
     /** A short line under the title saying what the card is about. */

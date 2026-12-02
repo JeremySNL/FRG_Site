@@ -12,18 +12,14 @@ blocks:
   - type: "heroBento"
     title: "Fundación Rosario Gatón (FRG)"
     text: "Nous œuvrons pour un monde plus juste, humain et durable. Notre mission est d'éduquer, de former et d'autonomiser les citoyens afin qu'ils deviennent des agents de changement, capables de transformer leur environnement familial et communautaire grâce à des initiatives productives et durables."
-    backgroundImage: "pages/site/01.webp"
-    backgroundImageAlt: "Fundación Rosario Gatón"
+    backgroundImage: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
     buttons:
       - label: "Rejoindre"
         href: "/fr/voluntariado/"
       - label: "Faire un don"
         href: "/fr/donar/"
     cards:
-      - type: "solidBlue"
-        title: "Années de fondation"
-        value: "20+"
-      - type: "imageRed"
+      - type: "imageIndigo"
         title: "Rejoignez le changement"
         text: "Devenez volontaire et participez à nos initiatives."
         href: "/fr/voluntariado/"
@@ -35,9 +31,6 @@ blocks:
         href: "/fr/programas-y-proyectos/"
         image: "programs/educacion-y-formacion-ciudadana/cover.webp"
         imageAlt: "Programme d'éducation et de formation citoyenne"
-      - type: "solidRed"
-        title: "Personnes touchées"
-        value: "15,000+"
   - type: "imageText"
     title: "Qui sommes-nous ?"
     text: "La Fundación Rosario Gatón (FRG) est une organisation à but non lucratif dédiée aux droits de l'homme et au développement socio-économique, qui œuvre pour être présente sur les cinq continents. Nous établissons des alliances pour réduire l'extrême pauvreté, l'inégalité sociale et la faim, ainsi que pour prévenir la violence sexiste, le terrorisme, la traite des êtres humains et la maltraitance animale. Nous soutenons également les secteurs les plus vulnérables en favorisant l'inclusion, un logement digne, la micro-économie et l'accès aux services de base."
@@ -81,24 +74,12 @@ blocks:
     title: "Dernières actualités et publications"
     surface: true
     limit: 3
-  - type: "splitCta"
-    title: "Bénévolat et Dons"
-    volunteer:
-      title: "Devenez bénévole"
-      text: "Rejoignez notre réseau de collaborateurs et transformez des vies à nos côtés."
-      button:
-        label: "Rejoignez-nous !"
+  - type: "cta"
+    title: "Devenez bénévole"
+    text: "Rejoignez notre réseau de collaborateurs et transformez des vies à nos côtés."
+    buttons:
+      - label: "Rejoignez-nous !"
         href: "/fr/voluntariado/"
-      image: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
-      imageAlt: "Un bénévole de la Fondation de dos face à une communauté d'enfants et de familles réunie sous les arbres."
-    donate:
-      title: "Faites un don"
-      text: "Votre soutien est essentiel pour continuer à éduquer, former et autonomiser les communautés vulnérables."
-      button:
-        label: "Faire un don"
-        href: "/fr/donar/"
-      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/08.webp"
-      imageAlt: "Des bénéficiaires de la Fondation reçoivent un sac de nourriture."
   - type: "ambassadors"
     title: "Ambassadeurs de Bonne Volonté"
     intro: "Nous représentons les valeurs de la Fundación Rosario Gatón sur les cinq continents. Nous disposons déjà d'ambassadeurs généraux continentaux et d'ambassadeurs nationaux ; les autres postes restent ouverts à ceux qui souhaitent promouvoir la solidarité et la coopération internationale depuis leur pays."

@@ -22,14 +22,22 @@ interface Tone {
   fallback?: string;
 }
 
+/** Columns of the card grid by number of cards, so a short row is not left with holes. */
+const columns: Record<number, string> = {
+  1: 'lg:max-w-md',
+  2: 'lg:max-w-3xl',
+  3: 'lg:grid-cols-3',
+  4: 'lg:grid-cols-4',
+};
+
 const tones: Record<HeroBentoBlock['cards'][number]['type'], Tone> = {
   solidBlue: {
     surface: 'bg-brand-navy shadow-brand-navy/40',
   },
-  solidRed: {
+  solidIndigo: {
     surface: 'bg-accent shadow-accent/40',
   },
-  imageRed: {
+  imageIndigo: {
     surface: '',
     overlay: 'from-accent/90 to-brand-navy/90',
     fallback: 'from-accent to-brand-navy',
@@ -93,7 +101,12 @@ const tones: Record<HeroBentoBlock['cards'][number]['type'], Tone> = {
 
   <!-- Overlapping Bento cards -->
   <div class="container-site relative -mt-20 pb-16 md:-mt-28 md:pb-24">
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div
+      class:list={[
+        'grid gap-4 sm:grid-cols-2',
+        columns[block.cards.length] ?? columns[4],
+      ]}
+    >
       {block.cards.map((card) => {
         const tone = tones[card.type];
         return (

@@ -12,18 +12,14 @@ blocks:
   - type: "heroBento"
     title: "Fundación Rosario Gatón (FRG)"
     text: "我們致力於建立一個更公義、更有愛心且永續的世界。我們的使命是教育、培訓並賦能公民，使其成為改變的推動者，能夠透過生產性和永續的倡議，轉變其家庭與社區環境。"
-    backgroundImage: "pages/site/01.webp"
-    backgroundImageAlt: "Fundación Rosario Gatón"
+    backgroundImage: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
     buttons:
       - label: "加入我們"
         href: "/zh-TW/voluntariado/"
       - label: "立即捐款"
         href: "/zh-TW/donar/"
     cards:
-      - type: "solidBlue"
-        title: "成立年數"
-        value: "20+"
-      - type: "imageRed"
+      - type: "imageIndigo"
         title: "加入變革"
         text: "成為志工，參與我們的各項倡議。"
         href: "/zh-TW/voluntariado/"
@@ -35,9 +31,6 @@ blocks:
         href: "/zh-TW/programas-y-proyectos/"
         image: "programs/educacion-y-formacion-ciudadana/cover.webp"
         imageAlt: "教育與公民培力計畫"
-      - type: "solidRed"
-        title: "受惠人數"
-        value: "15,000+"
   - type: "imageText"
     title: "關於我們"
     text: "Fundación Rosario Gatón (FRG) 是一個非營利的人權與社會經濟發展組織，致力於在五大洲建立影響力。我們建立夥伴關係以減少極端貧窮、社會不平等和飢餓，並預防性別暴力、恐怖主義、人口販運和虐待動物。我們同時支持最弱勢的群體，推動包容性、有尊嚴的住房、微型經濟以及對基本服務的獲得。"
@@ -81,24 +74,12 @@ blocks:
     title: "最新消息與出版品"
     surface: true
     limit: 3
-  - type: "splitCta"
-    title: "志工與捐款"
-    volunteer:
-      title: "加入志工"
-      text: "成為我們的合作夥伴網路，與我們一同改變生命。"
-      button:
-        label: "立即加入！"
+  - type: "cta"
+    title: "加入志工"
+    text: "成為我們的合作夥伴網路，與我們一同改變生命。"
+    buttons:
+      - label: "立即加入！"
         href: "/zh-TW/voluntariado/"
-      image: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
-      imageAlt: "基金會志工背對鏡頭，面向聚集在樹下的孩童與家庭社區。"
-    donate:
-      title: "進行捐款"
-      text: "您的支持對於持續教育、培訓和賦權弱勢社群至關重要。"
-      button:
-        label: "立即捐款"
-        href: "/zh-TW/donar/"
-      image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/08.webp"
-      imageAlt: "基金會受助者領取一袋食物。"
   - type: "ambassadors"
     title: "親善大使"
     intro: "我們在五大洲代表 Fundación Rosario Gatón 的價值觀。我們已設有各大洲總大使與國家大使；其餘職位仍開放給希望從自己國家推動團結與國際合作的人士。"
