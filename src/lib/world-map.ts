@@ -23,9 +23,6 @@ export interface WorldMap {
   countries: MapCountry[];
 }
 
-/** What a country shows on the map. */
-export type MapState = 'continental' | 'national';
-
 export const worldMap: WorldMap = data as WorldMap;
 
 /**
@@ -51,4 +48,52 @@ export function findCountry(name: string, locale: string): MapCountry | undefine
       (candidate) => candidate !== undefined && normalize(candidate) === wanted,
     ),
   );
+}
+
+type Point = [number, number];
+
+/** The rings of a country path (it only holds M, L and Z commands). */
+function rings(d: string): Point[][] {
+  return d
+    .split('M')
+    .filter(Boolean)
+    .map((ring) =>
+      ring
+        .replace('Z', '')
+        .split('L')
+        .map((pair) => pair.split(' ').map(Number) as Point),
+    );
+}
+
+const ringCache = new Map<string, Point[][]>();
+function ringsOf(country: MapCountry): Point[][] {
+  let cached = ringCache.get(country.iso);
+  if (!cached) {
+    cached = rings(country.d);
+    ringCache.set(country.iso, cached);
+  }
+  return cached;
+}
+
+function area(ring: Point[]): number {
+  let sum = 0;
+  ring.forEach(([x, y], index) => {
+    const [nx, ny] = ring[(index + 1) % ring.length] as Point;
+    sum += x * ny - nx * y;
+  });
+  return sum / 2;
+}
+
+/** The centre of the largest piece of a country, which is where its arc ends. */
+export function countryCentre(country: MapCountry): Point {
+  if (country.marker) return country.marker;
+  const biggest = ringsOf(country).reduce((best, ring) =>
+    Math.abs(area(ring)) > Math.abs(area(best)) ? ring : best,
+  );
+  const xs = biggest.map(([x]) => x);
+  const ys = biggest.map(([, y]) => y);
+  return [
+    (Math.min(...xs) + Math.max(...xs)) / 2,
+    (Math.min(...ys) + Math.max(...ys)) / 2,
+  ];
 }

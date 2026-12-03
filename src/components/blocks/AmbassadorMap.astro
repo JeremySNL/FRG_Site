@@ -2,20 +2,21 @@
 /**
  * World map of the goodwill ambassadors.
  *
- * A country is highlighted when it has a continental or a national ambassador;
- * every other country is an open seat and stays as plain land. The map is decoration for the lists below it
- * (every name is also written there), so the countries carry a `<title>` for
- * a hover but the figure is not a second way to navigate.
+ * A country is highlighted in sky blue when it has an ambassador, continental
+ * or national; every other country is an open seat and stays as plain land. A
+ * white pin marks the headquarters in the Dominican Republic. The map is
+ * decoration for the lists below it (every name is also written there), so the
+ * countries carry a `<title>` for a hover but the figure is not a second way to
+ * navigate.
  */
-import type { MapState } from '~/lib/world-map.ts';
-import { worldMap } from '~/lib/world-map.ts';
+import { countryCentre, findCountry, worldMap } from '~/lib/world-map.ts';
 import type { MapCountry } from '~/lib/world-map.ts';
 import { getUi } from '~/lib/ui.ts';
 import type { Locale } from '~/lib/locales.ts';
 
 interface Props {
   locale: Locale;
-  countries: { country: MapCountry; state: MapState; label: string }[];
+  countries: { country: MapCountry; label: string }[];
 }
 
 const { locale, countries } = Astro.props;
@@ -28,22 +29,14 @@ const land = worldMap.countries
   .map((country) => country.d)
   .join('');
 
-const fills: Record<MapState, string> = {
-  continental: 'fill-white',
-  national: 'fill-primary',
-};
+const home = findCountry('República Dominicana', 'es');
+const [hx, hy] = home ? countryCentre(home) : [0, 0];
 
-/** Draw the strongest state last, so its borders are never covered. */
-const order: MapState[] = ['national', 'continental'];
-const sorted = [...countries].sort(
-  (a, b) => order.indexOf(a.state) - order.indexOf(b.state),
-);
-
-const legend: { state: MapState | 'open'; label: string }[] = [
-  { state: 'continental', label: ui.ambassadorMapContinental },
-  { state: 'national', label: ui.ambassadorMapNational },
-  { state: 'open', label: ui.ambassadorMapOpen },
-];
+const legend = [
+  { kind: 'hq', label: ui.ambassadorMapHq },
+  { kind: 'lit', label: ui.ambassadorMapAmbassador },
+  { kind: 'open', label: ui.ambassadorMapOpen },
+] as const;
 ---
 
 <figure class="mb-12">
@@ -53,14 +46,10 @@ const legend: { state: MapState | 'open'; label: string }[] = [
     aria-label={ui.ambassadorMapLabel}
     class="h-auto w-full"
   >
-    <path d={land} class="fill-white/10 stroke-brand-navy" stroke-width="0.5"></path>
-    {sorted.map(({ country, state, label }) => (
+    <path d={land} class="fill-white/18 stroke-brand-navy" stroke-width="0.5"></path>
+    {countries.map(({ country, label }) => (
       <>
-        <path
-          d={country.d}
-          class={`${fills[state]} stroke-brand-navy`}
-          stroke-width="0.5"
-        >
+        <path d={country.d} class="fill-primary stroke-brand-navy" stroke-width="0.5">
           <title>{label}</title>
         </path>
         {country.marker && (
@@ -68,7 +57,7 @@ const legend: { state: MapState | 'open'; label: string }[] = [
             cx={country.marker[0]}
             cy={country.marker[1]}
             r="3.5"
-            class={`${fills[state]} stroke-brand-navy`}
+            class="fill-primary stroke-brand-navy"
             stroke-width="0.8"
           >
             <title>{label}</title>
@@ -76,19 +65,26 @@ const legend: { state: MapState | 'open'; label: string }[] = [
         )}
       </>
     ))}
+    {home && (
+      <>
+        <circle cx={hx} cy={hy} r="9" class="fill-none stroke-white/80" stroke-width="1.2"
+        ></circle>
+        <circle cx={hx} cy={hy} r="4" class="fill-white"></circle>
+      </>
+    )}
   </svg>
 
   <figcaption class="mt-4">
     <ul class="flex flex-wrap gap-x-8 gap-y-3 text-base font-medium text-white">
-      {legend.map(({ state, label }) => (
+      {legend.map(({ kind, label }) => (
         <li class="flex items-center gap-2">
           <span
             aria-hidden="true"
             class:list={[
-              'inline-block size-5 rounded-sm',
-              state === 'continental' && 'bg-white',
-              state === 'national' && 'bg-primary',
-              state === 'open' && 'border border-white/40 bg-white/10',
+              'inline-block size-5',
+              kind === 'hq' ? 'rounded-full border-2 border-white/80 bg-white' : 'rounded-sm',
+              kind === 'lit' && 'bg-primary',
+              kind === 'open' && 'bg-white/25',
             ]}
           ></span>
           {label}

@@ -53,10 +53,10 @@ export interface UiStrings {
   ambassadorVacancyCtaGeneric: string;
   /** Accessible name of the world map of the ambassadors. */
   ambassadorMapLabel: string;
-  /** Legend of the world map: country with a continental ambassador. */
-  ambassadorMapContinental: string;
-  /** Legend of the world map: country with a national ambassador. */
-  ambassadorMapNational: string;
+  /** Legend of the world map: country with an ambassador. */
+  ambassadorMapAmbassador: string;
+  /** Legend of the world map: the headquarters of the Foundation. */
+  ambassadorMapHq: string;
   /** Legend of the world map: country whose seat is still open. */
   ambassadorMapOpen: string;
   /** Row of a continent: how many country ambassadors it has; `{count}` is the number. */

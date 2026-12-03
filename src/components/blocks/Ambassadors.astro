@@ -24,7 +24,7 @@ import { localePath, parseRoute } from '~/lib/locales.ts';
 import { groupTeam } from '~/lib/team.ts';
 import { getUi } from '~/lib/ui.ts';
 import { mediaUrl } from '~/lib/site.ts';
-import type { MapCountry, MapState } from '~/lib/world-map.ts';
+import type { MapCountry } from '~/lib/world-map.ts';
 import { findCountry } from '~/lib/world-map.ts';
 import AmbassadorMap from './AmbassadorMap.astro';
 
@@ -72,24 +72,17 @@ const continents = block.continents.map((continent) => ({
   ambassadors: ambassadorsOf(continent.continent),
 }));
 
-/**
- * Where the ambassadors are: the countries of the team documents. A country
- * with a continental and a national ambassador shows as continental.
- */
-const mapped = new Map<
-  string,
-  { country: MapCountry; state: MapState; label: string }
->();
-function mark(name: string | undefined, state: MapState): void {
+/** Where the ambassadors are: the countries of the team documents. */
+const mapped = new Map<string, { country: MapCountry; label: string }>();
+function mark(name: string | undefined): void {
   const country = name ? findCountry(name, locale) : undefined;
   if (!name || !country) return;
-  mapped.set(country.iso, { country, state, label: name });
+  mapped.set(country.iso, { country, label: name });
 }
-for (const person of team.filter((member) => member.data.group === 'nacional')) {
-  mark(person.data.country, 'national');
-}
-for (const person of team.filter((member) => member.data.group === 'continental')) {
-  mark(person.data.country, 'continental');
+for (const person of team) {
+  if (person.data.group === 'nacional' || person.data.group === 'continental') {
+    mark(person.data.country);
+  }
 }
 ---
 
