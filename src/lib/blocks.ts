@@ -252,14 +252,6 @@ export interface AmbassadorsBlock {
     name: string;
     /** Which `team` members belong here: their `continent` field. */
     continent: TeamContinent;
-    /**
-     * Countries with no ambassador yet.
-     *
-     * A vacancy is a country, not a person named "to be assigned": keeping it
-     * as data lets the block count the open seats and link each one to the
-     * volunteering form without inventing fake people in the content.
-     */
-    openCountries: string[];
   }>;
 }
 
@@ -333,6 +325,10 @@ export interface ContactSectionBlock {
   phone?: string;
   address?: string;
   form?: 'contact';
+  /** A short strip (details, a link to the contact page, Donar and a photo) instead of the form. */
+  compact?: boolean;
+  image?: string;
+  imageAlt?: string;
   surface?: boolean;
 }
 

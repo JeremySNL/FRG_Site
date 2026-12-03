@@ -2,8 +2,8 @@
 /**
  * World map of the goodwill ambassadors.
  *
- * Each country is one of three states: a continental ambassador, a national
- * ambassador or an open seat. The map is decoration for the lists below it
+ * A country is highlighted when it has a continental or a national ambassador;
+ * every other country is an open seat and stays as plain land. The map is decoration for the lists below it
  * (every name is also written there), so the countries carry a `<title>` for
  * a hover but the figure is not a second way to navigate.
  */
@@ -31,16 +31,15 @@ const land = worldMap.countries
 const fills: Record<MapState, string> = {
   continental: 'fill-white',
   national: 'fill-primary',
-  open: 'fill-[url(#ambassador-open)]',
 };
 
 /** Draw the strongest state last, so its borders are never covered. */
-const order: MapState[] = ['open', 'national', 'continental'];
+const order: MapState[] = ['national', 'continental'];
 const sorted = [...countries].sort(
   (a, b) => order.indexOf(a.state) - order.indexOf(b.state),
 );
 
-const legend: { state: MapState; label: string }[] = [
+const legend: { state: MapState | 'open'; label: string }[] = [
   { state: 'continental', label: ui.ambassadorMapContinental },
   { state: 'national', label: ui.ambassadorMapNational },
   { state: 'open', label: ui.ambassadorMapOpen },
@@ -54,22 +53,14 @@ const legend: { state: MapState; label: string }[] = [
     aria-label={ui.ambassadorMapLabel}
     class="h-auto w-full"
   >
-    <defs>
-      <pattern
-        id="ambassador-open"
-        width="4"
-        height="4"
-        patternUnits="userSpaceOnUse"
-        patternTransform="rotate(45)"
-      >
-        <rect width="4" height="4" class="fill-white/10"></rect>
-        <rect width="1.4" height="4" class="fill-white"></rect>
-      </pattern>
-    </defs>
     <path d={land} class="fill-white/10 stroke-brand-navy" stroke-width="0.5"></path>
     {sorted.map(({ country, state, label }) => (
       <>
-        <path d={country.d} class={`${fills[state]} stroke-brand-navy`} stroke-width="0.5">
+        <path
+          d={country.d}
+          class={`${fills[state]} stroke-brand-navy`}
+          stroke-width="0.5"
+        >
           <title>{label}</title>
         </path>
         {country.marker && (
@@ -97,8 +88,7 @@ const legend: { state: MapState; label: string }[] = [
               'inline-block size-5 rounded-sm',
               state === 'continental' && 'bg-white',
               state === 'national' && 'bg-primary',
-              state === 'open' &&
-                'border border-white/60 bg-[repeating-linear-gradient(45deg,rgb(255_255_255/0.1)_0_3px,#fff_3px_4px)]',
+              state === 'open' && 'border border-white/40 bg-white/10',
             ]}
           ></span>
           {label}

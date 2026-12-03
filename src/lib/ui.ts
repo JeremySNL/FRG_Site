@@ -48,9 +48,7 @@ export interface UiStrings {
   /** Shown in place of the continental card while that seat has no ambassador. */
   ambassadorGeneralOpen: string;
   /** Label of the row that lists the countries with no ambassador yet. */
-  ambassadorVacancies: string;
   /** Accessible name of a vacancy chip; `{country}` becomes the country name. */
-  ambassadorVacancyCta: string;
   /** Closing call to action of the vacancy row. */
   ambassadorVacancyCtaGeneric: string;
   /** Accessible name of the world map of the ambassadors. */
@@ -70,6 +68,7 @@ export interface UiStrings {
   splitCtaDonate: string;
   /** Contact page: contact details card. */
   contactInfoTitle: string;
+  contactWriteUs: string;
   contactEmailLabel: string;
   contactPhoneLabel: string;
   contactAddressLabel: string;

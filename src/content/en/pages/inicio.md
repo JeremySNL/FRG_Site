@@ -52,7 +52,7 @@ blocks:
       - "inclusion-de-personas-con-discapacidad"
   - type: "cta"
     title: "Make Your Donation"
-    text: "More than 125 homes built or improved and 300 entrepreneurs trained: your gift keeps this work going."
+    text: "Your gift helps build decent homes and train entrepreneurs in vulnerable communities."
     image: "programs/vivienda-digna-e-infraestructura-basica/cover.webp"
     imageAlt: "Decent housing and basic infrastructure program"
     buttons:
@@ -74,34 +74,18 @@ blocks:
     continents:
       - name: "America"
         continent: "america"
-        openCountries:
-          - "Dominican Republic"
       - name: "Africa"
         continent: "africa"
-        openCountries:
-          - "Morocco"
-          - "Sierra Leone"
       - name: "Asia"
         continent: "asia"
-        openCountries:
-          - "China"
       - name: "Europe"
         continent: "europa"
-        openCountries:
-          - "Spain"
-          - "France"
-          - "Portugal"
       - name: "Oceania"
         continent: "oceania"
-        openCountries:
-          - "Australia"
-          - "New Zealand"
-          - "Fiji"
-          - "Papua New Guinea"
   - type: "departments"
     title: "Our Departments"
     intro: "The areas of the Fundación Rosario Gatón and the people who lead them."
-    surface: false
+    surface: true
     areas:
       - name: "Press and communications"
         area: "prensa"
@@ -126,7 +110,7 @@ blocks:
         description: "It carries the voice of the Foundation and its beneficiaries to the regions of the world."
   - type: "accordion"
     title: "Frequently Asked Questions"
-    surface: true
+    surface: false
     items:
       - title: "What is Fundación Rosario Gatón?"
         text: "<p>It is a non-profit organization that works for human rights and socioeconomic development, promoting initiatives aligned with the Sustainable Development Goals (SDGs) and the National Development Strategy (END).</p>"
@@ -146,6 +130,7 @@ blocks:
     email: "info@fundacionrosariogaton.org"
     phone: "(829) 649-3189"
     address: "C/ Castillo Esq. 27 de Febrero, Edificio Plaza Park 2do. Nivel, SFM, Dominican Republic"
-    form: "contact"
-    surface: true
+    compact: true
+    image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
+    imageAlt: "Volunteers delivering food to families"
 ---

@@ -52,7 +52,7 @@ blocks:
       - "inclusion-de-personas-con-discapacidad"
   - type: "cta"
     title: "Haz tu Donación"
-    text: "Más de 125 viviendas mejoradas o construidas y 300 emprendedores capacitados: tu aporte permite que este trabajo continúe."
+    text: "Tu aporte ayuda a construir viviendas dignas y a formar emprendedores en comunidades vulnerables."
     image: "programs/vivienda-digna-e-infraestructura-basica/cover.webp"
     imageAlt: "Programa de vivienda digna e infraestructura básica"
     buttons:
@@ -72,39 +72,23 @@ blocks:
     intro: "Representamos los valores de la Fundación Rosario Gatón en los cinco continentes. Ya contamos con embajadores generales continentales y con embajadores nacionales; los demás puestos siguen abiertos a quienes quieran promover la solidaridad y la cooperación internacional desde su país."
     surface: false
     # The people come from the `team` collection (continental and country
-    # ambassadors, matched by `continent`). Only the vacant countries are kept
-    # here: a vacancy is a country, not a person named "to be assigned".
+    # ambassadors, matched by `continent`). Every country without one is an open
+    # seat, so the block keeps only the continents and their headings.
     continents:
       - name: "América"
         continent: "america"
-        openCountries:
-          - "República Dominicana"
       - name: "África"
         continent: "africa"
-        openCountries:
-          - "Marruecos"
-          - "Sierra Leona"
       - name: "Asia"
         continent: "asia"
-        openCountries:
-          - "China"
       - name: "Europa"
         continent: "europa"
-        openCountries:
-          - "España"
-          - "Francia"
-          - "Portugal"
       - name: "Oceanía"
         continent: "oceania"
-        openCountries:
-          - "Australia"
-          - "Nueva Zelanda"
-          - "Fiji"
-          - "Papúa Nueva Guinea"
   - type: "departments"
     title: "Nuestros Departamentos"
     intro: "Las áreas de la Fundación Rosario Gatón y las personas que las dirigen."
-    surface: false
+    surface: true
     # The people come from the `team` collection (`group: direccion`, matched by
     # `area`). Only the heading and the description of each department live here.
     areas:
@@ -131,7 +115,7 @@ blocks:
         description: "Lleva la voz de la Fundación y de sus beneficiarios ante las regiones del mundo."
   - type: "accordion"
     title: "Preguntas Frecuentes"
-    surface: true
+    surface: false
     items:
       - title: "¿Qué es la Fundación Rosario Gatón?"
         text: "<p>Es una organización sin fines de lucro que trabaja por los derechos humanos y el desarrollo socioeconómico, promoviendo iniciativas alineadas con los Objetivos de Desarrollo Sostenible (ODS) y la Estrategia Nacional de Desarrollo (END).</p>"
@@ -151,6 +135,7 @@ blocks:
     email: "info@fundacionrosariogaton.org"
     phone: "(829) 649-3189"
     address: "C/ Castillo Esq. 27 de Febrero, Edificio Plaza Park 2do. Nivel, SFM, República Dominicana"
-    form: "contact"
-    surface: true
+    compact: true
+    image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
+    imageAlt: "Voluntarios entregando alimentos a familias"
 ---

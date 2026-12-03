@@ -32,6 +32,7 @@ import Departments from './Departments.astro';
 import HeroBento from './HeroBento.astro';
 import SplitCta from './SplitCta.astro';
 import ContactSection from './ContactSection.astro';
+import ContactStrip from './ContactStrip.astro';
 
 interface Props {
   blocks: Block[];
@@ -88,6 +89,10 @@ const { blocks, locale } = Astro.props;
     case 'splitCta':
       return <SplitCta block={block} />;
     case 'contactSection':
-      return <ContactSection block={block} locale={locale} />;
+      return block.compact ? (
+        <ContactStrip block={block} locale={locale} />
+      ) : (
+        <ContactSection block={block} locale={locale} />
+      );
   }
 })}

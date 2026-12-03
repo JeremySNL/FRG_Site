@@ -52,7 +52,7 @@ blocks:
       - "inclusion-de-personas-con-discapacidad"
   - type: "cta"
     title: "進行捐款"
-    text: "已建造或改善超過 125 戶住宅，並培訓超過 300 位創業者：您的捐款讓這項工作得以持續。"
+    text: "您的捐款有助於在弱勢社區興建像樣的住房並培訓創業者。"
     image: "programs/vivienda-digna-e-infraestructura-basica/cover.webp"
     imageAlt: "尊嚴住房與基礎建設計畫"
     buttons:
@@ -74,34 +74,18 @@ blocks:
     continents:
       - name: "美洲"
         continent: "america"
-        openCountries:
-          - "多明尼加共和國"
       - name: "非洲"
         continent: "africa"
-        openCountries:
-          - "摩洛哥"
-          - "獅子山"
       - name: "亞洲"
         continent: "asia"
-        openCountries:
-          - "中國"
       - name: "歐洲"
         continent: "europa"
-        openCountries:
-          - "西班牙"
-          - "法國"
-          - "葡萄牙"
       - name: "大洋洲"
         continent: "oceania"
-        openCountries:
-          - "澳洲"
-          - "紐西蘭"
-          - "斐濟"
-          - "巴布亞紐幾內亞"
   - type: "departments"
     title: "我們的部門"
     intro: "Fundación Rosario Gatón 的各領域及其負責人。"
-    surface: false
+    surface: true
     areas:
       - name: "新聞與傳播"
         area: "prensa"
@@ -126,7 +110,7 @@ blocks:
         description: "代表基金會及其受益者向世界各區域發聲。"
   - type: "accordion"
     title: "常見問題"
-    surface: true
+    surface: false
     items:
       - title: "什麼是 Fundación Rosario Gatón？"
         text: "<p>這是一個非營利組織，致力於人權與社會經濟發展，推動符合永續發展目標（SDGs）與國家發展戰略（END）的倡議。</p>"
@@ -146,6 +130,7 @@ blocks:
     email: "info@fundacionrosariogaton.org"
     phone: "(829) 649-3189"
     address: "C/ Castillo Esq. 27 de Febrero, Edificio Plaza Park 2do. Nivel, SFM, República Dominicana"
-    form: "contact"
-    surface: true
+    compact: true
+    image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
+    imageAlt: "志工向家庭分發食物"
 ---

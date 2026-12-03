@@ -8,12 +8,11 @@
  * headings and the open countries.
  *
  * The section has to stay short: the world map shows where the ambassadors
- * are, and each continent is one row with its continental ambassador, how many
- * country ambassadors it has and the open seats as chips. The full list lives
- * on the team page, which the count and the closing link point to. Vacancies
- * are data (`openCountries`) and render as chips that lead to the volunteering
- * form instead of one card per empty seat; a continent with nothing to show is
- * skipped instead of leaving an empty heading.
+ * are, and each continent is one row with its continental ambassador and how
+ * many country ambassadors it has. The full list lives on the team page, which
+ * the count and the closing link point to. Every country that is not on the map
+ * is an open seat, so the section does not list vacancies one by one: a single
+ * link invites the reader to apply from their country.
  *
  * It is always a navy band, whatever `surface` says: it is the page's second
  * strong beat after the programs, and the only way to break the long run of
@@ -67,36 +66,15 @@ function generalRole(person: Person): string {
   return person.data.role || ui.ambassadorGeneralRole;
 }
 
-/**
- * Where a vacancy chip sends the reader: the volunteering form, with the
- * country already written into the message.
- */
-function vacancyHref(continent: string, country?: string): string {
-  const base = localePath(locale, 'voluntariado');
-  if (!country) return `${base}#formulario`;
-
-  const query = new URLSearchParams({ pais: country, continente: continent });
-  return `${base}?${query.toString()}#formulario`;
-}
-
-/** A continent with no ambassador and no vacancy would only print a heading. */
-const continents = block.continents
-  .map((continent) => ({
-    ...continent,
-    general: generalOf(continent.continent),
-    ambassadors: ambassadorsOf(continent.continent),
-  }))
-  .filter(
-    (continent) =>
-      continent.general !== undefined ||
-      continent.ambassadors.length > 0 ||
-      continent.openCountries.length > 0,
-  );
+const continents = block.continents.map((continent) => ({
+  ...continent,
+  general: generalOf(continent.continent),
+  ambassadors: ambassadorsOf(continent.continent),
+}));
 
 /**
- * Where the ambassadors are: the countries of the team documents plus the open
- * seats of the block. A country with a continental and a national ambassador
- * shows as continental, and a filled seat is never also shown as open.
+ * Where the ambassadors are: the countries of the team documents. A country
+ * with a continental and a national ambassador shows as continental.
  */
 const mapped = new Map<
   string,
@@ -106,9 +84,6 @@ function mark(name: string | undefined, state: MapState): void {
   const country = name ? findCountry(name, locale) : undefined;
   if (!name || !country) return;
   mapped.set(country.iso, { country, state, label: name });
-}
-for (const continent of block.continents) {
-  for (const name of continent.openCountries) mark(name, 'open');
 }
 for (const person of team.filter((member) => member.data.group === 'nacional')) {
   mark(person.data.country, 'national');
@@ -142,7 +117,9 @@ for (const person of team.filter((member) => member.data.group === 'continental'
           class="scroll-mt-28 py-6"
         >
           <div class="grid items-center gap-x-8 gap-y-4 lg:grid-cols-[12rem_minmax(0,1fr)_auto]">
-            <h3 class="text-display-sm md:text-display-md text-white">{continent.name}</h3>
+            <h3 class="text-display-sm md:text-display-md text-white">
+              {continent.name}
+            </h3>
 
             {continent.general ? (
               <div class="flex items-center gap-4">
@@ -188,7 +165,7 @@ for (const person of team.filter((member) => member.data.group === 'continental'
             {continent.ambassadors.length > 0 && (
               <a
                 href={`${localePath(locale, 'nuestro-equipo')}#equipo-nacional`}
-                class="inline-flex items-center gap-2 font-display text-base font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                class="inline-flex min-h-11 items-center gap-2 font-display text-base font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 {ui.ambassadorCountryCount.replace(
                   '{count}',
@@ -198,43 +175,21 @@ for (const person of team.filter((member) => member.data.group === 'continental'
               </a>
             )}
           </div>
-
-          {/*
-              Open countries. Each chip opens the volunteering form with that
-              country already written in the message, so the empty seats work
-              as an invitation instead of looking unfinished.
-            */}
-          {continent.openCountries.length > 0 && (
-            <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-3">
-              <span class="font-display text-sm font-semibold text-white/80">
-                {ui.ambassadorVacancies}
-              </span>
-              {continent.openCountries.map((country) => (
-                <a
-                  href={vacancyHref(continent.name, country)}
-                  aria-label={ui.ambassadorVacancyCta.replace('{country}', country)}
-                  class="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-sm text-white transition-colors hover:border-white hover:bg-white hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  {country}
-                </a>
-              ))}
-              <a
-                href={vacancyHref(continent.name)}
-                class="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:ml-auto"
-              >
-                {ui.ambassadorVacancyCtaGeneric}
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          )}
         </article>
       ))}
     </div>
 
-    <p class="mt-8 text-center">
+    <p class="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+      <a
+        href={`${localePath(locale, 'voluntariado')}#formulario`}
+        class="inline-flex min-h-11 items-center gap-2 font-display font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        {ui.ambassadorVacancyCtaGeneric}
+        <span aria-hidden="true">→</span>
+      </a>
       <a
         href={`${localePath(locale, 'nuestro-equipo')}#equipo-nacional`}
-        class="inline-flex items-center gap-2 font-display font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        class="inline-flex min-h-11 items-center gap-2 font-display font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {ui.ambassadorSeeTeam}
         <span aria-hidden="true">→</span>

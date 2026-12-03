@@ -52,7 +52,7 @@ blocks:
       - "inclusion-de-personas-con-discapacidad"
   - type: "cta"
     title: "寄付をする"
-    text: "125戸以上の住宅を建設・改善し、300人以上の起業家を育成しました。あなたの寄付がこの活動を支えます。"
+    text: "あなたの寄付は、脆弱なコミュニティでの住まいづくりと起業家の育成を支えます。"
     image: "programs/vivienda-digna-e-infraestructura-basica/cover.webp"
     imageAlt: "適切な住居と基本インフラのプログラム"
     buttons:
@@ -74,34 +74,18 @@ blocks:
     continents:
       - name: "アメリカ"
         continent: "america"
-        openCountries:
-          - "ドミニカ共和国"
       - name: "アフリカ"
         continent: "africa"
-        openCountries:
-          - "モロッコ"
-          - "シエラレオネ"
       - name: "アジア"
         continent: "asia"
-        openCountries:
-          - "中国"
       - name: "ヨーロッパ"
         continent: "europa"
-        openCountries:
-          - "スペイン"
-          - "フランス"
-          - "ポルトガル"
       - name: "オセアニア"
         continent: "oceania"
-        openCountries:
-          - "オーストラリア"
-          - "ニュージーランド"
-          - "フィジー"
-          - "パプアニューギニア"
   - type: "departments"
     title: "私たちの部門"
     intro: "Fundación Rosario Gatónの各分野と、それらを率いる人々。"
-    surface: false
+    surface: true
     areas:
       - name: "広報・コミュニケーション"
         area: "prensa"
@@ -126,7 +110,7 @@ blocks:
         description: "財団とその受益者の声を、世界各地域に届ける。"
   - type: "accordion"
     title: "よくある質問"
-    surface: true
+    surface: false
     items:
       - title: "Fundación Rosario Gatónとは何ですか？"
         text: "<p>持続可能な開発目標（SDGs）および国家開発戦略（END）に沿ったイニシアチブを推進し、人権と社会経済的発展のために活動する非営利団体です。</p>"
@@ -146,6 +130,7 @@ blocks:
     email: "info@fundacionrosariogaton.org"
     phone: "(829) 649-3189"
     address: "C/ Castillo Esq. 27 de Febrero, Edificio Plaza Park 2do. Nivel, SFM, República Dominicana"
-    form: "contact"
-    surface: true
+    compact: true
+    image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
+    imageAlt: "家族に食料を届けるボランティア"
 ---

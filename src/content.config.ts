@@ -223,7 +223,6 @@ const blockSchema = z.discriminatedUnion('type', [
         /** Which `team` members belong here: their `continent` field. */
         continent: z.enum(TEAM_CONTINENTS),
         // A vacancy is a country, never a person named "to be assigned".
-        openCountries: z.array(z.string()).default([]),
       }),
     ),
   }),
@@ -272,6 +271,9 @@ const blockSchema = z.discriminatedUnion('type', [
     phone: z.string().optional(),
     address: z.string().optional(),
     form: z.enum(['contact']).optional(),
+    compact: z.boolean().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
     surface: z.boolean().optional(),
   }),
 ]);

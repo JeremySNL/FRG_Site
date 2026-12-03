@@ -1,0 +1,99 @@
+---
+/**
+ * The compact closing band of the home page: where to find the foundation, a
+ * link to the contact page (which holds the form) and the donation action,
+ * next to a photo of the work. It replaces the full contact form so the page
+ * ends on a person and an ask instead of on a form.
+ */
+import type { ContactSectionBlock } from '~/lib/blocks.ts';
+import type { Locale } from '~/lib/locales.ts';
+import { localePath } from '~/lib/locales.ts';
+import { getUi } from '~/lib/ui.ts';
+import { mediaUrl } from '~/lib/site.ts';
+
+interface Props {
+  block: ContactSectionBlock;
+  locale: Locale;
+}
+
+const { block, locale } = Astro.props;
+const ui = getUi(locale);
+
+// A bare 10-digit number is a North American (+1, Dominican) one.
+const phoneDigits = block.phone?.replace(/[^0-9+]/g, '') ?? '';
+const phoneHref = /^\d{10}$/.test(phoneDigits) ? `+1${phoneDigits}` : phoneDigits;
+
+const linkClass =
+  'inline-flex min-h-11 items-center text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+---
+
+<section id="contacto" class="section-sweep">
+  <div class="container-site">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+      <div>
+        {block.title && (
+          <h2 class="text-display-md md:text-display-lg">{block.title}</h2>
+        )}
+        {block.intro && (
+          <p class="mt-4 max-w-2xl text-lg leading-relaxed text-secondary">
+            {block.intro}
+          </p>
+        )}
+
+        <dl class="mt-8 grid gap-x-8 gap-y-1 sm:grid-cols-[auto_1fr]">
+          {block.email && (
+            <>
+              <dt class="font-semibold text-brand-navy sm:py-3">
+                {ui.contactEmailLabel}
+              </dt>
+              <dd>
+                <a href={`mailto:${block.email}`} class={`${linkClass} break-all`}>
+                  {block.email}
+                </a>
+              </dd>
+            </>
+          )}
+          {block.phone && (
+            <>
+              <dt class="font-semibold text-brand-navy sm:py-3">
+                {ui.contactPhoneLabel}
+              </dt>
+              <dd>
+                <a href={`tel:${phoneHref}`} class={linkClass}>
+                  {block.phone}
+                </a>
+              </dd>
+            </>
+          )}
+          {block.address && (
+            <>
+              <dt class="font-semibold text-brand-navy sm:py-3">
+                {ui.contactAddressLabel}
+              </dt>
+              <dd class="py-1 text-secondary sm:py-3">{block.address}</dd>
+            </>
+          )}
+        </dl>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href={localePath(locale, 'contacto')} class="btn-primary">
+            {ui.contactWriteUs}
+          </a>
+          <a href={localePath(locale, 'donar')} class="btn-donate">
+            {ui.donate}
+          </a>
+        </div>
+      </div>
+
+      {block.image && (
+        <img
+          src={mediaUrl(block.image)}
+          alt={block.imageAlt ?? ''}
+          loading="lazy"
+          decoding="async"
+          class="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl"
+        />
+      )}
+    </div>
+  </div>
+</section>

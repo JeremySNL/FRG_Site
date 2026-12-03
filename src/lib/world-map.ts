@@ -24,7 +24,7 @@ export interface WorldMap {
 }
 
 /** What a country shows on the map. */
-export type MapState = 'continental' | 'national' | 'open';
+export type MapState = 'continental' | 'national';
 
 export const worldMap: WorldMap = data as WorldMap;
 

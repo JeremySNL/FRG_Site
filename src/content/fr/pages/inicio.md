@@ -52,7 +52,7 @@ blocks:
       - "inclusion-de-personas-con-discapacidad"
   - type: "cta"
     title: "Faites un don"
-    text: "Plus de 125 logements construits ou améliorés et 300 entrepreneurs formés : votre don permet de poursuivre ce travail."
+    text: "Votre don aide à construire des logements dignes et à former des entrepreneurs dans les communautés vulnérables."
     image: "programs/vivienda-digna-e-infraestructura-basica/cover.webp"
     imageAlt: "Programme de logement digne et d'infrastructures de base"
     buttons:
@@ -74,34 +74,18 @@ blocks:
     continents:
       - name: "Amérique"
         continent: "america"
-        openCountries:
-          - "République dominicaine"
       - name: "Afrique"
         continent: "africa"
-        openCountries:
-          - "Maroc"
-          - "Sierra Leone"
       - name: "Asie"
         continent: "asia"
-        openCountries:
-          - "Chine"
       - name: "Europe"
         continent: "europa"
-        openCountries:
-          - "Espagne"
-          - "France"
-          - "Portugal"
       - name: "Océanie"
         continent: "oceania"
-        openCountries:
-          - "Australie"
-          - "Nouvelle-Zélande"
-          - "Fidji"
-          - "Papouasie-Nouvelle-Guinée"
   - type: "departments"
     title: "Nos départements"
     intro: "Les domaines de la Fundación Rosario Gatón et les personnes qui les dirigent."
-    surface: false
+    surface: true
     areas:
       - name: "Presse et communications"
         area: "prensa"
@@ -126,7 +110,7 @@ blocks:
         description: "Elle porte la voix de la Fondation et de ses bénéficiaires auprès des régions du monde."
   - type: "accordion"
     title: "Foire aux questions"
-    surface: true
+    surface: false
     items:
       - title: "Qu'est-ce que la Fondation Rosario Gatón ?"
         text: "<p>C'est une organisation à but non lucratif qui œuvre pour les droits humains et le développement socio-économique, en promouvant des initiatives alignées sur les Objectifs de Développement Durable (ODD) et la Stratégie Nationale de Développement (END).</p>"
@@ -146,6 +130,7 @@ blocks:
     email: "info@fundacionrosariogaton.org"
     phone: "(829) 649-3189"
     address: "C/ Castillo Esq. 27 de Febrero, Edificio Plaza Park 2do. Nivel, SFM, República Dominicana"
-    form: "contact"
-    surface: true
+    compact: true
+    image: "photos/2025-07-22-entrega-alimentos-a-familias-vulnerables-como-parte-de-su/06.webp"
+    imageAlt: "Volontaires distribuant des aliments aux familles"
 ---
