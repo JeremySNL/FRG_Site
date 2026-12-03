@@ -10,21 +10,16 @@ legacyPath: "/inicio/"
 noAutoTranslate: false
 blocks:
   - type: "heroBento"
-    title: "Fundación Rosario Gatón (FRG)"
-    text: "20 多年來，我們致力於教育、培訓並賦能人們，透過具生產力且永續的倡議改變他們所處的環境。"
+    title: "二十多年來，我們教育並賦能人們"
+    text: "Fundación Rosario Gatón（FRG）推動具生產力且可持續的倡議，讓人們改變自己的處境。"
     backgroundImage: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
+    backgroundImageAlt: "基金會志工背對鏡頭，面向一群坐著的孩子"
     buttons:
       - label: "加入我們"
         href: "/zh-TW/voluntariado/"
       - label: "立即捐款"
         href: "/zh-TW/donar/"
-    cards:
-      - type: "imageBlue"
-        title: "轉變人心的專案"
-        text: "了解我們在各社區執行的計畫。"
-        href: "/zh-TW/programas-y-proyectos/"
-        image: "programs/educacion-y-formacion-ciudadana/cover.webp"
-        imageAlt: "教育與公民培力計畫"
+    cards: []
   - type: "imageText"
     title: "關於我們"
     text: "Fundación Rosario Gatón (FRG) 是一個非營利的人權與社會經濟發展組織，致力於在五大洲建立影響力。我們建立夥伴關係以減少極端貧窮、社會不平等和飢餓，並預防性別暴力、恐怖主義、人口販運和虐待動物。我們同時支持最弱勢的群體，推動包容性、有尊嚴的住房、微型經濟以及對基本服務的獲得。"

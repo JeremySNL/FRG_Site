@@ -30,6 +30,8 @@ const columns: Record<number, string> = {
   4: 'lg:grid-cols-4',
 };
 
+const hasCards = block.cards.length > 0;
+
 const tones: Record<HeroBentoBlock['cards'][number]['type'], Tone> = {
   solidBlue: {
     surface: 'bg-brand-navy shadow-brand-navy/40',
@@ -58,22 +60,30 @@ const tones: Record<HeroBentoBlock['cards'][number]['type'], Tone> = {
         src={mediaUrl(block.backgroundImage)}
         alt={block.backgroundImageAlt ?? ''}
         loading="eager"
+        fetchpriority="high"
         decoding="async"
-        class="h-full w-full object-cover"
+        class="h-full w-full object-cover object-[48%_center]"
       />
     ) : (
       <div class="h-full w-full bg-gradient-to-br from-brand-navy to-brand-navy-strong"></div>
     )}
-    <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/85 via-brand-navy/70 to-brand-navy-strong/60"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/85 via-brand-navy/70 to-brand-navy-strong/60 md:bg-gradient-to-r md:from-brand-navy/90 md:via-brand-navy/70 md:via-55% md:to-brand-navy-strong/20"></div>
   </div>
 
-  <div class="container-site relative pt-16 pb-32 md:pt-24 md:pb-40">
+  <div
+    class:list={[
+      'container-site relative pt-16 md:pt-24',
+      hasCards ? 'pb-32 md:pb-40' : 'pb-20 md:pb-28',
+    ]}
+  >
     <div class="max-w-3xl">
-      <h1 class="text-display-lg md:text-display-2xl text-white text-balance">
+      <h1 class="lead-cjk text-display-lg md:text-display-xl text-white text-balance">
         {block.title}
       </h1>
       {block.text && (
-        <p class="mt-6 text-lg leading-relaxed text-white/90">{block.text}</p>
+        <p class="lead-cjk mt-6 max-w-2xl text-lg leading-relaxed text-white/90">
+          {block.text}
+        </p>
       )}
       {block.buttons.length > 0 && (
         <div class="mt-10 flex flex-wrap gap-4">
@@ -100,77 +110,81 @@ const tones: Record<HeroBentoBlock['cards'][number]['type'], Tone> = {
   </div>
 
   <!-- Overlapping Bento cards -->
-  <div class="container-site relative -mt-20 pb-16 md:-mt-28 md:pb-24">
-    <div
-      class:list={[
-        'grid gap-4',
-        block.cards.length > 1 && 'sm:grid-cols-2',
-        columns[block.cards.length] ?? columns[4],
-      ]}
-    >
-      {block.cards.map((card) => {
-        const tone = tones[card.type];
-        return (
-          <article
-            class:list={[
-              'group relative overflow-hidden rounded-3xl shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl',
-              tone.surface,
-            ]}
-          >
-            {tone.overlay && (
-              <div class="absolute inset-0">
-                {card.image ? (
-                  <img
-                    src={mediaUrl(card.image)}
-                    alt={card.imageAlt ?? ''}
-                    loading="lazy"
-                    decoding="async"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                ) : (
-                  <div
-                    class={`h-full w-full bg-gradient-to-br ${tone.fallback ?? ''}`}
-                  ></div>
-                )}
-                <div class={`absolute inset-0 bg-gradient-to-t ${tone.overlay}`}></div>
-              </div>
-            )}
-            <div
+  {hasCards && (
+    <div class="container-site relative -mt-20 pb-16 md:-mt-28 md:pb-24">
+      <div
+        class:list={[
+          'grid gap-4',
+          block.cards.length > 1 && 'sm:grid-cols-2',
+          columns[block.cards.length] ?? columns[4],
+        ]}
+      >
+        {block.cards.map((card) => {
+          const tone = tones[card.type];
+          return (
+            <article
               class:list={[
-                'relative p-6 md:p-8',
-                tone.overlay && 'flex min-h-60 flex-col justify-end',
+                'group relative overflow-hidden rounded-3xl shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl',
+                tone.surface,
               ]}
             >
-              {card.value && (
-                <p class="font-display text-display-md md:text-display-lg text-white">
-                  {card.value}
-                </p>
+              {tone.overlay && (
+                <div class="absolute inset-0">
+                  {card.image ? (
+                    <img
+                      src={mediaUrl(card.image)}
+                      alt={card.imageAlt ?? ''}
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  ) : (
+                    <div
+                      class={`h-full w-full bg-gradient-to-br ${tone.fallback ?? ''}`}
+                    ></div>
+                  )}
+                  <div
+                    class={`absolute inset-0 bg-gradient-to-t ${tone.overlay}`}
+                  ></div>
+                </div>
               )}
-              <h2 class="mt-2 text-xl font-semibold text-white">
-                {card.href ? (
-                  <a
-                    href={card.href}
-                    class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                  >
-                    {card.title}
-                    <span
-                      aria-hidden="true"
-                      class="ml-1 inline-block transition-transform group-hover:translate-x-1"
-                    >
-                      →
-                    </span>
-                  </a>
-                ) : (
-                  card.title
+              <div
+                class:list={[
+                  'relative p-6 md:p-8',
+                  tone.overlay && 'flex min-h-60 flex-col justify-end',
+                ]}
+              >
+                {card.value && (
+                  <p class="font-display text-display-md md:text-display-lg text-white">
+                    {card.value}
+                  </p>
                 )}
-              </h2>
-              {card.text && (
-                <p class="mt-2 text-sm leading-relaxed text-white">{card.text}</p>
-              )}
-            </div>
-          </article>
-        );
-      })}
+                <h2 class="mt-2 text-xl font-semibold text-white">
+                  {card.href ? (
+                    <a
+                      href={card.href}
+                      class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    >
+                      {card.title}
+                      <span
+                        aria-hidden="true"
+                        class="ml-1 inline-block transition-transform group-hover:translate-x-1"
+                      >
+                        →
+                      </span>
+                    </a>
+                  ) : (
+                    card.title
+                  )}
+                </h2>
+                {card.text && (
+                  <p class="mt-2 text-sm leading-relaxed text-white">{card.text}</p>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </div>
-  </div>
+  )}
 </section>

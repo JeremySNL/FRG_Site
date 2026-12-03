@@ -232,6 +232,16 @@
     @apply bg-accent-hover shadow-accent-hover/30 hover:shadow-accent-hover/40 text-white shadow-sm hover:bg-[#b01f0c] hover:shadow-md;
   }
 
+  /*
+   * Japanese and Chinese lines: keep small kana and punctuation off line
+   * starts, and break Japanese between phrases instead of inside a word.
+   */
+  :lang(ja) .lead-cjk,
+  :lang(zh-TW) .lead-cjk {
+    line-break: strict;
+    word-break: auto-phrase;
+  }
+
   .btn-sm {
     @apply px-5 py-2.5 text-sm;
   }

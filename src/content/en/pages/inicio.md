@@ -10,21 +10,16 @@ legacyPath: "/inicio/"
 noAutoTranslate: false
 blocks:
   - type: "heroBento"
-    title: "Fundación Rosario Gatón (FRG)"
-    text: "For more than 20 years, we have been educating, training and empowering people to transform their communities through productive and sustainable initiatives."
+    title: "Educating, training and empowering people for over 20 years"
+    text: "Fundación Rosario Gatón (FRG) drives productive and sustainable initiatives so people can transform their surroundings."
     backgroundImage: "photos/2025-07-22-embajador-florentino-rodriguez-y-su-equipo-llevan-ayuda/01.webp"
+    backgroundImageAlt: "A Foundation volunteer, seen from behind, facing a group of seated children"
     buttons:
       - label: "Join"
         href: "/en/voluntariado/"
       - label: "Donate now"
         href: "/en/donar/"
-    cards:
-      - type: "imageBlue"
-        title: "Projects that Transform"
-        text: "Discover the programs we carry out in each community."
-        href: "/en/programas-y-proyectos/"
-        image: "programs/educacion-y-formacion-ciudadana/cover.webp"
-        imageAlt: "Education and civic training program"
+    cards: []
   - type: "imageText"
     title: "Who We Are"
     text: "Fundación Rosario Gatón (FRG) is a non-profit human rights and socioeconomic development organization working to establish a presence across all five continents. We forge partnerships to reduce extreme poverty, social inequality, and hunger, as well as to prevent gender-based violence, terrorism, human trafficking, and animal abuse. We also support the most vulnerable sectors by promoting inclusion, decent housing, microeconomics, and access to basic services."
