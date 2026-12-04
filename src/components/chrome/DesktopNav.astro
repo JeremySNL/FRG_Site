@@ -46,7 +46,7 @@ const isItemActive = (item: NavItem): boolean =>
             aria-expanded="false"
             aria-controls={`submenu-${index}`}
             aria-label={`${item.label}: ${ui.openSubmenu}`}
-            class="inline-flex size-8 items-center justify-center rounded-pill text-secondary transition-colors hover:bg-tint hover:text-accent"
+            class="inline-flex size-10 items-center justify-center rounded-pill text-secondary transition-colors hover:bg-tint hover:text-accent"
           >
             <svg
               aria-hidden="true"
@@ -61,7 +61,7 @@ const isItemActive = (item: NavItem): boolean =>
         {item.children.length > 0 && (
           <div
             id={`submenu-${index}`}
-            class="invisible absolute left-0 top-full z-50 w-64 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 group-data-[open]:visible group-data-[open]:opacity-100"
+            class="invisible absolute left-0 top-full z-50 w-64 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 group-data-[open]:visible group-data-[open]:opacity-100 group-data-[dismissed]:invisible! group-data-[dismissed]:opacity-0!"
           >
             <ul class="rounded-2xl border border-accent/10 bg-white p-2 shadow-lg shadow-accent/10">
               {item.children.map((child) => (
@@ -123,13 +123,24 @@ const isItemActive = (item: NavItem): boolean =>
     if (event.key !== 'Escape') return;
     closeAll();
     // `:focus-within` keeps a submenu visible while one of its controls has
-    // the focus, so release it as well.
+    // the focus, so mark the item as dismissed (it hides the panel) and put
+    // the focus on its own trigger instead of dropping it on the page.
     const focused = document.activeElement;
-    if (
-      focused instanceof HTMLElement &&
-      items.some((item) => item.contains(focused))
-    ) {
-      focused.blur();
-    }
+    const item = items.find(
+      (candidate) => focused instanceof HTMLElement && candidate.contains(focused),
+    );
+    if (!item) return;
+    item.setAttribute('data-dismissed', '');
+    item.querySelector<HTMLElement>('[data-submenu-toggle], a')?.focus();
   });
+
+  // A dismissed submenu comes back with the next hover or keyboard visit.
+  for (const item of items) {
+    item.addEventListener('mouseleave', () => item.removeAttribute('data-dismissed'));
+    item.addEventListener('focusout', (event) => {
+      if (!item.contains(event.relatedTarget as Node | null)) {
+        item.removeAttribute('data-dismissed');
+      }
+    });
+  }
 </script>

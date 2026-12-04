@@ -29,7 +29,7 @@ const siteKey = turnstileSiteKey;
   data-error={ui.newsletterError}
   data-invalid-token={ui.form.invalidToken}
 >
-  <h2 class="font-display text-lg font-semibold text-white">{ui.newsletterTitle}</h2>
+  <h2 class="font-display text-base font-semibold text-white">{ui.newsletterTitle}</h2>
   <p class="text-sm text-white/70">{ui.newsletterText}</p>
 
   <div class="flex flex-col gap-3 sm:flex-row">
@@ -43,7 +43,7 @@ const siteKey = turnstileSiteKey;
       required
       autocomplete="email"
       placeholder={ui.newsletterPlaceholder}
-      class="w-full rounded-pill border border-white/20 bg-transparent px-5 py-3 text-sm text-white placeholder:text-white/75 focus:border-white focus:outline-none"
+      class="w-full rounded-pill border border-white/20 bg-transparent px-5 py-3 text-sm text-white placeholder:text-white/75 focus:border-white"
     />
     <button type="submit" class="btn-white btn-sm shrink-0">
       {ui.newsletterSubmit}
@@ -66,7 +66,7 @@ const siteKey = turnstileSiteKey;
     />
   </div>
 
-  <p class="text-xs leading-relaxed text-white/60">
+  <p class="text-xs leading-relaxed text-white/75">
     {privacyBefore}
     <a href={privacyHref} class="underline underline-offset-2 hover:text-white">
       {ui.privacyLink}
@@ -152,6 +152,22 @@ const siteKey = turnstileSiteKey;
     const errorMessage = form.dataset.error ?? '';
     const invalidTokenMessage = form.dataset.invalidToken ?? errorMessage;
 
+    // Red text on the navy footer is too dim to read, so a failure keeps the
+    // white text and carries the red in a tinted box.
+    const errorBox = [
+      'rounded-xl',
+      'border',
+      'border-salmon/60',
+      'bg-brand-red/25',
+      'px-4',
+      'py-2',
+    ];
+    const showStatus = (ok: boolean) => {
+      status.classList.add('text-white');
+      status.classList.toggle('font-medium', !ok);
+      for (const name of errorBox) status.classList.toggle(name, !ok);
+    };
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
@@ -176,13 +192,12 @@ const siteKey = turnstileSiteKey;
           : result.error === 'invalid-token'
             ? invalidTokenMessage
             : errorMessage;
-        status.classList.toggle('text-white', result.ok === true);
-        status.classList.toggle('text-accent-hover', result.ok !== true);
+        showStatus(result.ok === true);
 
         if (result.ok) form.reset();
       } catch {
         status.textContent = errorMessage;
-        status.classList.add('text-accent-hover');
+        showStatus(false);
       } finally {
         if (button) button.disabled = false;
       }

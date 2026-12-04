@@ -1,7 +1,9 @@
 ---
 /**
  * The mobile menu panel. The button that opens it (`#menu-toggle`) lives in
- * the header bar; the script below wires the two together.
+ * the header bar; the script below wires the two together. Parents with
+ * children get a chevron that expands them; the branch of the current page
+ * starts open.
  */
 import { getUi } from '~/lib/ui.ts';
 import type { Locale } from '~/lib/locales.ts';
@@ -10,39 +12,82 @@ import { donatePath, type NavItem } from '~/lib/navigation.ts';
 interface Props {
   locale: Locale;
   nav: NavItem[];
+  /** The current pathname, used to mark the active item. */
+  currentPath: string;
 }
 
-const { locale, nav } = Astro.props;
+const { locale, nav, currentPath } = Astro.props;
 const ui = getUi(locale);
+
+const isActive = (href: string): boolean =>
+  href === currentPath || (href !== '/' && currentPath.startsWith(href));
+const isBranchActive = (item: NavItem): boolean =>
+  item.children.some((child) => isActive(child.href));
 ---
 
 <div id="mobile-menu" class="hidden border-t border-accent/10 bg-white lg:hidden">
   <nav class="container-site py-4" aria-label={ui.mainMenu}>
     <ul class="flex flex-col gap-1">
-      {nav.map((item) => (
-        <li>
-          <a
-            href={item.href}
-            class="block rounded-xl px-4 py-3 font-display font-medium text-secondary transition-colors hover:bg-tint hover:text-accent"
-          >
-            {item.label}
-          </a>
-          {item.children.length > 0 && (
-            <ul class="ml-4 border-l border-accent/15 pl-4">
-              {item.children.map((child) => (
-                <li>
-                  <a
-                    href={child.href}
-                    class="block rounded-xl px-4 py-2 text-sm text-secondary transition-colors hover:bg-tint hover:text-accent"
+      {nav.map((item, index) => {
+        const hasChildren = item.children.length > 0;
+        const open = isBranchActive(item);
+        return (
+          <li>
+            <div class="flex items-center">
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'block flex-1 rounded-xl px-4 py-3 font-display font-medium text-secondary transition-colors hover:bg-tint hover:text-accent',
+                  (isActive(item.href) || open) && 'bg-tint font-semibold text-accent',
+                ]}
+              >
+                {item.label}
+              </a>
+              {hasChildren && (
+                <button
+                  type="button"
+                  data-mobile-submenu-toggle
+                  aria-expanded={open}
+                  aria-controls={`mobile-submenu-${index}`}
+                  aria-label={`${item.label}: ${ui.openSubmenu}`}
+                  class="group inline-flex size-11 shrink-0 items-center justify-center rounded-pill text-secondary transition-colors hover:bg-tint hover:text-accent"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    class="size-4 fill-current transition-transform group-aria-expanded:rotate-180"
                   >
-                    {child.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-        </li>
-      ))}
+                    <path d="M5.5 7.5 10 12l4.5-4.5H5.5Z" />
+                  </svg>
+                </button>
+              )}
+            </div>
+            {hasChildren && (
+              <ul
+                id={`mobile-submenu-${index}`}
+                hidden={!open}
+                class="ml-4 border-l border-accent/15 pl-4"
+              >
+                {item.children.map((child) => (
+                  <li>
+                    <a
+                      href={child.href}
+                      aria-current={isActive(child.href) ? 'page' : undefined}
+                      class:list={[
+                        'block rounded-xl px-4 py-2 text-sm text-secondary transition-colors hover:bg-tint hover:text-accent',
+                        isActive(child.href) && 'bg-tint font-medium text-accent',
+                      ]}
+                    >
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
     </ul>
 
     <div class="mt-4 flex flex-wrap items-center gap-3 border-t border-accent/10 pt-4">
@@ -62,11 +107,41 @@ const ui = getUi(locale);
       toggle.dataset.openLabel ?? toggle.getAttribute('aria-label') ?? '';
     const labelClose = toggle.dataset.closeLabel ?? labelOpen;
 
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      toggle.setAttribute('aria-label', open ? labelOpen : labelClose);
-      menu.classList.toggle('hidden', open);
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? labelClose : labelOpen);
+      menu.classList.toggle('hidden', !open);
+    };
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+    // Close with Escape (and hand the focus back to the button), with a tap
+    // outside the header, or after following a link.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !isOpen()) return;
+      setOpen(false);
+      toggle.focus();
     });
+    document.addEventListener('click', (event) => {
+      if (!isOpen() || !(event.target instanceof Element)) return;
+      if (event.target.closest('header') === null) setOpen(false);
+    });
+    menu.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) {
+        setOpen(false);
+      }
+    });
+
+    for (const button of menu.querySelectorAll<HTMLButtonElement>(
+      '[data-mobile-submenu-toggle]',
+    )) {
+      const panel = document.getElementById(button.getAttribute('aria-controls') ?? '');
+      button.addEventListener('click', () => {
+        const expand = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(expand));
+        if (panel) panel.hidden = !expand;
+      });
+    }
   }
 </script>

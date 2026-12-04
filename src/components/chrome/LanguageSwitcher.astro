@@ -47,3 +47,26 @@ const ui = getUi(locale);
     ))}
   </ul>
 </details>
+
+<script>
+  // Close the language list with Escape (focus goes back to its button) or
+  // with a click outside it.
+  const picker = document.querySelector<HTMLDetailsElement>('header details');
+
+  if (picker) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !picker.open) return;
+      picker.open = false;
+      picker.querySelector<HTMLElement>('summary')?.focus();
+    });
+    document.addEventListener('click', (event) => {
+      if (
+        picker.open &&
+        event.target instanceof Node &&
+        !picker.contains(event.target)
+      ) {
+        picker.open = false;
+      }
+    });
+  }
+</script>

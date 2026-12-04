@@ -94,6 +94,11 @@
     @apply outline-accent outline-2 outline-offset-2;
   }
 
+  /* The footer is indigo: an indigo ring would vanish on it. */
+  footer :focus-visible {
+    @apply outline-white;
+  }
+
   ::selection {
     @apply bg-accent text-white;
   }
