@@ -42,7 +42,7 @@ blocks:
   - type: "imageText"
     title: "リーダーシップ"
     text: "Fundación Rosario Gatón 会長、Rosario Gaton。私たちの活動を支える人々をご紹介します。"
-    image: "team/rosario-gaton.webp"
+    image: "team/rosario-gaton-2.webp"
     imageAlt: "Rosario Gaton"
     buttons:
       - label: "チームを見る"

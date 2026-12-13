@@ -42,7 +42,7 @@ blocks:
   - type: "imageText"
     title: "Leadership"
     text: "Rosario Gaton, President of Fundación Rosario Gatón. Meet the people who make our work possible."
-    image: "team/rosario-gaton.webp"
+    image: "team/rosario-gaton-2.webp"
     imageAlt: "Rosario Gaton"
     buttons:
       - label: "Meet our team"

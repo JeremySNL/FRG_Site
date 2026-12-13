@@ -42,7 +42,7 @@ blocks:
   - type: "imageText"
     title: "領導層"
     text: "Fundación Rosario Gatón 會長 Rosario Gaton。認識讓我們的工作得以實現的人們。"
-    image: "team/rosario-gaton.webp"
+    image: "team/rosario-gaton-2.webp"
     imageAlt: "Rosario Gaton"
     buttons:
       - label: "認識我們的團隊"
