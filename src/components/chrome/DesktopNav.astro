@@ -1,8 +1,9 @@
 ---
 /**
- * The desktop main navigation. Submenus open on hover and on keyboard focus
- * (CSS) and also from a chevron button, so touch screens wide enough for this
- * menu can reach them.
+ * The desktop main navigation. Submenus open on hover and from a chevron
+ * button (keyboard and touch). `data-open` is the single state: it drives both
+ * the panel and `aria-expanded`. Without JavaScript, CSS opens them on hover
+ * and focus. Long submenus are laid out in two columns.
  */
 import { getUi } from '~/i18n/ui.ts';
 import type { Locale } from '~/i18n/locales.ts';
@@ -24,46 +25,58 @@ const isItemActive = (item: NavItem): boolean =>
   isActive(item.href) || item.children.some((child) => isActive(child.href));
 ---
 
-<nav class="hidden lg:block" aria-label={ui.mainMenu}>
+<nav class="hidden xl:block" aria-label={ui.mainMenu}>
   <ul class="flex items-center gap-1">
     {nav.map((item, index) => (
-      <li class="group relative flex items-center" data-nav-item>
-        <a
-          href={item.href}
-          aria-current={isActive(item.href) ? 'page' : undefined}
+      <li class="relative" data-nav-item>
+        <div
           class:list={[
-            'inline-flex items-center rounded-pill py-2 font-display text-sm font-medium text-secondary transition-colors hover:bg-tint hover:text-accent',
-            item.children.length > 0 ? 'pl-4 pr-1' : 'px-4',
-            isItemActive(item) && 'bg-tint font-semibold text-accent',
+            'flex items-center rounded-pill transition-colors hover:bg-tint',
+            isItemActive(item) && 'bg-tint',
           ]}
         >
-          {item.label}
-        </a>
-        {item.children.length > 0 && (
-          <button
-            type="button"
-            data-submenu-toggle
-            aria-expanded="false"
-            aria-controls={`submenu-${index}`}
-            aria-label={`${item.label}: ${ui.openSubmenu}`}
-            class="inline-flex size-10 items-center justify-center rounded-pill text-secondary transition-colors hover:bg-tint hover:text-accent"
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'inline-flex min-h-11 items-center whitespace-nowrap rounded-pill font-display text-sm font-medium text-secondary transition-colors hover:text-accent',
+              item.children.length > 0 ? 'pl-3 pr-1' : 'px-3',
+              isItemActive(item) && 'font-semibold text-accent',
+            ]}
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 20 20"
-              class="size-3.5 fill-current opacity-60"
+            {item.label}
+          </a>
+          {item.children.length > 0 && (
+            <button
+              type="button"
+              data-submenu-toggle
+              aria-expanded="false"
+              aria-controls={`submenu-${index}`}
+              aria-label={`${item.label}: ${ui.openSubmenu}`}
+              class="inline-flex h-11 w-8 shrink-0 items-center justify-center rounded-pill text-secondary transition-colors hover:text-accent aria-expanded:text-accent"
             >
-              <path d="M5.5 7.5 10 12l4.5-4.5H5.5Z" />
-            </svg>
-          </button>
-        )}
+              <svg aria-hidden="true" viewBox="0 0 20 20" class="size-4 fill-current">
+                <path d="M5.5 7.5 10 12l4.5-4.5H5.5Z" />
+              </svg>
+            </button>
+          )}
+        </div>
 
         {item.children.length > 0 && (
           <div
             id={`submenu-${index}`}
-            class="invisible absolute left-0 top-full z-50 w-64 pt-2 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 group-data-[open]:visible group-data-[open]:opacity-100 group-data-[dismissed]:invisible! group-data-[dismissed]:opacity-0!"
+            data-submenu
+            class:list={[
+              'absolute left-0 top-full z-50 pt-2',
+              item.children.length > 6 ? 'w-[36rem]' : 'w-64',
+            ]}
           >
-            <ul class="rounded-2xl border border-accent/10 bg-white p-2 shadow-lg shadow-accent/10">
+            <ul
+              class:list={[
+                'max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-accent/10 bg-white p-2 shadow-lg shadow-accent/10',
+                item.children.length > 6 && 'grid grid-cols-2 gap-x-1',
+              ]}
+            >
               {item.children.map((child) => (
                 <li>
                   <a
@@ -86,28 +99,67 @@ const isItemActive = (item: NavItem): boolean =>
   </ul>
 </nav>
 
+<style>
+  [data-submenu] {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+
+  [data-nav-item][data-open] [data-submenu],
+  nav:not([data-enhanced]) [data-nav-item]:is(:hover, :focus-within) [data-submenu] {
+    visibility: visible;
+    opacity: 1;
+  }
+</style>
+
 <script>
-  // Submenus open on hover and keyboard focus (CSS), and also with the chevron
-  // button, so touch screens that are wide enough for the desktop menu can
-  // reach them. Escape or a click elsewhere closes them.
+  // `data-open` on an item is the only open state, so what is on screen and
+  // `aria-expanded` cannot disagree. Hover opens for a mouse, the chevron
+  // button for keyboard and touch; Escape, leaving with the focus or a click
+  // elsewhere closes.
   const items = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-item]'));
+  items[0]?.closest('nav')?.setAttribute('data-enhanced', '');
+
+  const hoverOpened = new WeakSet<HTMLElement>();
+
+  const setOpen = (item: HTMLElement, open: boolean) => {
+    const button = item.querySelector('[data-submenu-toggle]');
+    if (!button) return;
+    item.toggleAttribute('data-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    if (!open) hoverOpened.delete(item);
+  };
 
   const closeAll = (except?: HTMLElement) => {
     for (const item of items) {
-      if (item === except) continue;
-      item.removeAttribute('data-open');
-      item
-        .querySelector('[data-submenu-toggle]')
-        ?.setAttribute('aria-expanded', 'false');
+      if (item !== except) setOpen(item, false);
     }
   };
 
   for (const item of items) {
     const button = item.querySelector<HTMLButtonElement>('[data-submenu-toggle]');
-    button?.addEventListener('click', () => {
-      const open = item.toggleAttribute('data-open');
-      button.setAttribute('aria-expanded', String(open));
+
+    item.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || item.hasAttribute('data-open')) return;
       closeAll(item);
+      setOpen(item, true);
+      hoverOpened.add(item);
+    });
+    item.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse') setOpen(item, false);
+    });
+    item.addEventListener('focusout', (event) => {
+      // A null target is a click on something not focusable (Safari does not
+      // focus clicked links); the document click handler covers that.
+      const next = event.relatedTarget;
+      if (next instanceof Node && !item.contains(next)) setOpen(item, false);
+    });
+    button?.addEventListener('click', () => {
+      // A click on a submenu that hover has just opened keeps it open.
+      const open = hoverOpened.delete(item) || !item.hasAttribute('data-open');
+      closeAll(item);
+      setOpen(item, open);
     });
   }
 
@@ -121,26 +173,11 @@ const isItemActive = (item: NavItem): boolean =>
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    closeAll();
-    // `:focus-within` keeps a submenu visible while one of its controls has
-    // the focus, so mark the item as dismissed (it hides the panel) and put
-    // the focus on its own trigger instead of dropping it on the page.
-    const focused = document.activeElement;
-    const item = items.find(
-      (candidate) => focused instanceof HTMLElement && candidate.contains(focused),
-    );
+    const item = items.find((candidate) => candidate.hasAttribute('data-open'));
     if (!item) return;
-    item.setAttribute('data-dismissed', '');
-    item.querySelector<HTMLElement>('[data-submenu-toggle], a')?.focus();
+    if (item.contains(document.activeElement)) {
+      item.querySelector<HTMLElement>('[data-submenu-toggle]')?.focus();
+    }
+    closeAll();
   });
-
-  // A dismissed submenu comes back with the next hover or keyboard visit.
-  for (const item of items) {
-    item.addEventListener('mouseleave', () => item.removeAttribute('data-dismissed'));
-    item.addEventListener('focusout', (event) => {
-      if (!item.contains(event.relatedTarget as Node | null)) {
-        item.removeAttribute('data-dismissed');
-      }
-    });
-  }
 </script>

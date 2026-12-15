@@ -24,8 +24,9 @@ export interface UiStrings {
   openSubmenu: string;
   mainMenu: string;
   language: string;
-  chooseLanguage: string;
   donate: string;
+  /** Short statement of purpose under the footer logo. */
+  mission: string;
   /** Footer heading of the group of pages about the foundation. */
   footerFoundation: string;
   /** Footer heading of the group of ways to take part (donate, volunteer, contact). */

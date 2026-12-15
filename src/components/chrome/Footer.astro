@@ -10,7 +10,7 @@ import { getUi } from '~/i18n/ui.ts';
 import { mediaUrl, site } from '~/lib/site.ts';
 import { defaultLocale, localePath, type Locale } from '~/i18n/locales.ts';
 import { getPages } from '~/lib/content.ts';
-import { donatePath } from '~/lib/navigation.ts';
+import { donatePath, programLinks, programsSlug } from '~/lib/navigation.ts';
 import Newsletter from './Newsletter.astro';
 
 interface Props {
@@ -24,9 +24,10 @@ const ui = getUi(locale);
 // titles of the rendered locale (`navLabel ?? title`, same rule as the main
 // navigation). Spanish titles stay as the fallback, matching the pages that
 // are still served in Spanish with the translation-pending notice.
-const [currentPages, sourcePages] = await Promise.all([
+const [currentPages, sourcePages, programs] = await Promise.all([
   getPages(locale),
   getPages(defaultLocale),
+  programLinks(locale),
 ]);
 const titles = new Map<string, string>();
 for (const page of sourcePages) {
@@ -42,9 +43,9 @@ const toLinks = (slugs: string[]) =>
     href: localePath(locale, slug),
   }));
 
+const [programsIndex] = toLinks([programsSlug]);
 const foundationLinks = toLinks([
   'nosotros',
-  'programas-y-proyectos',
   'nuestro-equipo',
   'actualidades',
   'galeria-de-imagenes',
@@ -83,15 +84,13 @@ const year = new Date().getFullYear();
             decoding="async"
           />
         </a>
-        <p class="mt-6 max-w-sm text-sm leading-relaxed text-white/70">
-          {site.mission}
-        </p>
+        <p class="mt-6 max-w-sm text-sm leading-relaxed text-white/70">{ui.mission}</p>
         <div class="mt-6 flex gap-3">
           <a
             href={site.social.facebook}
             rel="noopener noreferrer"
             target="_blank"
-            class="inline-flex size-10 items-center justify-center rounded-pill border border-white/20 transition-colors hover:border-white hover:bg-white/15"
+            class="inline-flex size-11 items-center justify-center rounded-pill border border-white/50 transition-colors hover:border-white hover:bg-white/15"
             aria-label="Facebook"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 fill-current">
@@ -102,7 +101,7 @@ const year = new Date().getFullYear();
             href={site.social.instagram}
             rel="noopener noreferrer"
             target="_blank"
-            class="inline-flex size-10 items-center justify-center rounded-pill border border-white/20 transition-colors hover:border-white hover:bg-white/15"
+            class="inline-flex size-11 items-center justify-center rounded-pill border border-white/50 transition-colors hover:border-white hover:bg-white/15"
             aria-label="Instagram"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 fill-current">
@@ -116,10 +115,13 @@ const year = new Date().getFullYear();
         <h2 class="font-display text-lg font-semibold text-white">
           {ui.footerFoundation}
         </h2>
-        <ul class="mt-5 space-y-2.5 text-sm text-white/70">
+        <ul class="mt-4 space-y-0.5 text-sm text-white/70">
           {foundationLinks.map((link) => (
             <li>
-              <a href={link.href} class="transition-colors hover:text-white">
+              <a
+                href={link.href}
+                class="inline-block py-1 transition-colors hover:text-white"
+              >
                 {link.label}
               </a>
             </li>
@@ -131,10 +133,13 @@ const year = new Date().getFullYear();
         <h2 class="font-display text-lg font-semibold text-white">
           {ui.footerGetInvolved}
         </h2>
-        <ul class="mt-5 space-y-2.5 text-sm text-white/70">
+        <ul class="mt-4 space-y-0.5 text-sm text-white/70">
           {involveLinks.map((link) => (
             <li>
-              <a href={link.href} class="transition-colors hover:text-white">
+              <a
+                href={link.href}
+                class="inline-block py-1 transition-colors hover:text-white"
+              >
                 {link.label}
               </a>
             </li>
@@ -147,11 +152,11 @@ const year = new Date().getFullYear();
 
       <div class="sm:col-span-2 lg:col-span-4">
         <h2 class="font-display text-lg font-semibold text-white">{ui.contact}</h2>
-        <ul class="mt-5 space-y-3 text-sm text-white/70">
+        <ul class="mt-4 space-y-0.5 text-sm text-white/70">
           <li>
             <a
               href={`mailto:${site.email}`}
-              class="break-all transition-colors hover:text-white"
+              class="inline-block break-all py-1 transition-colors hover:text-white"
             >
               {site.email}
             </a>
@@ -159,31 +164,59 @@ const year = new Date().getFullYear();
           <li>
             <a
               href={`tel:${site.phoneE164}`}
-              class="transition-colors hover:text-white"
+              class="inline-block py-1 transition-colors hover:text-white"
             >
               {site.phone}
             </a>
           </li>
-          <li>
-            <a
-              href={`https://wa.me/${site.whatsapp}`}
-              rel="noopener noreferrer"
-              target="_blank"
-              class="transition-colors hover:text-white"
-            >
-              WhatsApp
-            </a>
-          </li>
         </ul>
+        <address class="mt-2 max-w-xs text-sm not-italic leading-relaxed text-white/75">
+          {address}
+        </address>
+        <a
+          href={`https://wa.me/${site.whatsapp}`}
+          rel="noopener noreferrer"
+          target="_blank"
+          class="mt-5 inline-flex min-h-11 items-center gap-2 rounded-pill border border-white/50 px-5 font-display text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/15"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 fill-current">
+            <path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.06-1.33A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.45-4.38-1.23l-.31-.19-3 .79.8-2.93-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.12c-.25-.13-1.49-.74-1.72-.82-.23-.08-.4-.13-.57.13-.17.25-.65.82-.8.99-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.66-1.25-1.49-1.4-1.74-.14-.25-.01-.39.11-.51.11-.11.25-.3.38-.44.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.44-.06-.13-.57-1.37-.78-1.88-.2-.49-.41-.42-.57-.43h-.48c-.17 0-.44.06-.67.32-.23.25-.88.86-.88 2.09s.9 2.43 1.02 2.59c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.49-.61 1.7-1.2.21-.58.21-1.09.15-1.2-.06-.1-.23-.16-.48-.29Z"></path>
+          </svg>
+          WhatsApp
+        </a>
       </div>
     </div>
 
-    <div class="mt-12 max-w-xl border-t border-white/10 pt-10 lg:max-w-none lg:[&_form]:max-w-xl">
-      <Newsletter locale={locale} />
-    </div>
+    {programsIndex && (
+      <nav
+        class="mt-12 border-t border-white/10 pt-10"
+        aria-label={programsIndex.label}
+      >
+        <h2 class="font-display text-lg font-semibold text-white">
+          <a
+            href={programsIndex.href}
+            class="inline-block py-1 transition-colors hover:text-white/80"
+          >
+            {programsIndex.label}
+          </a>
+        </h2>
+        <ul class="mt-3 gap-x-8 text-sm text-white/70 sm:columns-2 lg:columns-3">
+          {programs.map((link) => (
+            <li class="break-inside-avoid">
+              <a
+                href={link.href}
+                class="inline-block py-1 transition-colors hover:text-white"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
 
-    <div class="mt-10 border-t border-white/10 pt-6">
-      <address class="text-sm not-italic text-white/75">{address}</address>
+    <div class="mt-10 border-t border-white/10 pt-10">
+      <Newsletter locale={locale} />
     </div>
   </div>
 

@@ -22,64 +22,67 @@ const siteKey = turnstileSiteKey;
 
 <form
   id="newsletter-form"
-  class="space-y-4"
+  class="grid gap-4 lg:grid-cols-2 lg:gap-12"
   method="post"
   action="/api/newsletter/"
   data-success={ui.newsletterSuccess}
   data-error={ui.newsletterError}
   data-invalid-token={ui.form.invalidToken}
 >
-  <h2 class="font-display text-base font-semibold text-white">{ui.newsletterTitle}</h2>
-  <p class="text-sm text-white/70">{ui.newsletterText}</p>
-
-  <div class="flex flex-col gap-3 sm:flex-row">
-    <label class="sr-only" for="newsletter-email">
-      {ui.newsletterPlaceholder}
-    </label>
-    <input
-      id="newsletter-email"
-      name="email"
-      type="email"
-      required
-      autocomplete="email"
-      placeholder={ui.newsletterPlaceholder}
-      class="w-full rounded-pill border border-white/20 bg-transparent px-5 py-3 text-sm text-white placeholder:text-white/75 focus:border-white"
-    />
-    <button type="submit" class="btn-white btn-sm shrink-0">
-      {ui.newsletterSubmit}
-    </button>
+  <div class="space-y-3">
+    <h2 class="font-display text-lg font-semibold text-white">{ui.newsletterTitle}</h2>
+    <p class="text-sm text-white/70">{ui.newsletterText}</p>
+    <p class="text-xs leading-relaxed text-white/75">
+      {privacyBefore}
+      <a href={privacyHref} class="underline underline-offset-2 hover:text-white">
+        {ui.privacyLink}
+      </a>
+      {privacyAfter}
+    </p>
   </div>
 
-  {siteKey && (
-    <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light"></div>
-  )}
+  <div class="space-y-4">
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <label class="sr-only" for="newsletter-email">
+        {ui.newsletterPlaceholder}
+      </label>
+      <input
+        id="newsletter-email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder={ui.newsletterPlaceholder}
+        class="w-full rounded-pill border border-white/50 bg-transparent px-5 py-3 text-sm text-white placeholder:text-white/75 focus:border-white"
+      />
+      <button type="submit" class="btn-white btn-sm shrink-0">
+        {ui.newsletterSubmit}
+      </button>
+    </div>
 
-  <!-- Honeypot: real users never fill this in. -->
-  <div class="hidden" aria-hidden="true">
-    <label for="newsletter-website">Website</label>
-    <input
-      id="newsletter-website"
-      name="website"
-      type="text"
-      tabindex="-1"
-      autocomplete="off"
-    />
+    {siteKey && (
+      <div class="cf-turnstile" data-sitekey={siteKey} data-theme="dark"></div>
+    )}
+
+    <!-- Honeypot: real users never fill this in. -->
+    <div class="hidden" aria-hidden="true">
+      <label for="newsletter-website">Website</label>
+      <input
+        id="newsletter-website"
+        name="website"
+        type="text"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    <p
+      id="newsletter-status"
+      class="min-h-5 text-sm"
+      role="status"
+      aria-live="polite"
+    ></p>
   </div>
-
-  <p class="text-xs leading-relaxed text-white/75">
-    {privacyBefore}
-    <a href={privacyHref} class="underline underline-offset-2 hover:text-white">
-      {ui.privacyLink}
-    </a>
-    {privacyAfter}
-  </p>
-
-  <p
-    id="newsletter-status"
-    class="min-h-5 text-sm"
-    role="status"
-    aria-live="polite"
-  ></p>
 </form>
 
 <script>

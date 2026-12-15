@@ -5,8 +5,8 @@
  * `nav`, `navLabel` and `navParent` fields of a page decide where it shows up,
  * so the menu can be reshaped by editing frontmatter only.
  */
-import { localePath, type Locale } from '../i18n/locales.ts';
-import { getPages, type PageEntry } from './content.ts';
+import { defaultLocale, localePath, type Locale } from '../i18n/locales.ts';
+import { getPages, getPrograms, type PageEntry } from './content.ts';
 
 export interface NavItem {
   label: string;
@@ -14,6 +14,9 @@ export interface NavItem {
   /** Child items, rendered as a dropdown on desktop. */
   children: NavItem[];
 }
+
+/** The page whose submenu and footer list hold the programs. */
+export const programsSlug = 'programas-y-proyectos';
 
 /** The slug of the donation page, linked from the header button. */
 export const donateSlug = 'donar';
@@ -27,10 +30,28 @@ function toItem(page: PageEntry, locale: Locale): NavItem {
 }
 
 /**
+ * A link to each program's detail page, in the Spanish order. A program with no
+ * translation yet keeps its Spanish title, like the page it leads to.
+ */
+export async function programLinks(locale: Locale): Promise<NavItem[]> {
+  const [source, translated] = await Promise.all([
+    getPrograms(defaultLocale),
+    getPrograms(locale),
+  ]);
+  const titles = new Map(translated.map((p) => [p.data.slug, p.data.title]));
+
+  return source.map(({ data }) => ({
+    label: titles.get(data.slug) ?? data.title,
+    href: localePath(locale, `${programsSlug}/${data.slug}`),
+    children: [],
+  }));
+}
+
+/**
  * Build the navigation tree for a locale.
  *
  * Top-level pages come first (ordered by `order`), then their children
- * (matched through `navParent`).
+ * (matched through `navParent`). The programs are listed under their index page.
  */
 export async function buildNavigation(locale: Locale): Promise<NavItem[]> {
   const pages = await getPages(locale);
@@ -46,6 +67,11 @@ export async function buildNavigation(locale: Locale): Promise<NavItem[]> {
     siblings.push(toItem(page, locale));
     childrenByParent.set(parent, siblings);
   }
+
+  childrenByParent.set(programsSlug, [
+    ...(await programLinks(locale)),
+    ...(childrenByParent.get(programsSlug) ?? []),
+  ]);
 
   const items: NavItem[] = [];
 

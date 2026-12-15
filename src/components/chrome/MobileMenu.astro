@@ -7,7 +7,7 @@
  */
 import { getUi } from '~/i18n/ui.ts';
 import type { Locale } from '~/i18n/locales.ts';
-import { donatePath, type NavItem } from '~/lib/navigation.ts';
+import type { NavItem } from '~/lib/navigation.ts';
 
 interface Props {
   locale: Locale;
@@ -25,7 +25,10 @@ const isBranchActive = (item: NavItem): boolean =>
   item.children.some((child) => isActive(child.href));
 ---
 
-<div id="mobile-menu" class="hidden border-t border-accent/10 bg-white lg:hidden">
+<div
+  id="mobile-menu"
+  class="hidden max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain border-t border-accent/10 bg-white xl:hidden"
+>
   <nav class="container-site py-4" aria-label={ui.mainMenu}>
     <ul class="flex flex-col gap-1">
       {nav.map((item, index) => {
@@ -75,7 +78,7 @@ const isBranchActive = (item: NavItem): boolean =>
                       href={child.href}
                       aria-current={isActive(child.href) ? 'page' : undefined}
                       class:list={[
-                        'block rounded-xl px-4 py-2 text-sm text-secondary transition-colors hover:bg-tint hover:text-accent',
+                        'block rounded-xl px-4 py-3 text-sm text-secondary transition-colors hover:bg-tint hover:text-accent',
                         isActive(child.href) && 'bg-tint font-medium text-accent',
                       ]}
                     >
@@ -89,12 +92,6 @@ const isBranchActive = (item: NavItem): boolean =>
         );
       })}
     </ul>
-
-    <div class="mt-4 flex flex-wrap items-center gap-3 border-t border-accent/10 pt-4">
-      <a href={donatePath(locale)} class="btn-donate btn-sm">
-        {ui.donate}
-      </a>
-    </div>
   </nav>
 </div>
 
@@ -117,7 +114,8 @@ const isBranchActive = (item: NavItem): boolean =>
     toggle.addEventListener('click', () => setOpen(!isOpen()));
 
     // Close with Escape (and hand the focus back to the button), with a tap
-    // outside the header, or after following a link.
+    // outside the header, when the focus leaves the header, or after following
+    // a link.
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape' || !isOpen()) return;
       setOpen(false);
@@ -126,6 +124,11 @@ const isBranchActive = (item: NavItem): boolean =>
     document.addEventListener('click', (event) => {
       if (!isOpen() || !(event.target instanceof Element)) return;
       if (event.target.closest('header') === null) setOpen(false);
+    });
+    const header = toggle.closest('header');
+    header?.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget;
+      if (isOpen() && next instanceof Node && !header.contains(next)) setOpen(false);
     });
     menu.addEventListener('click', (event) => {
       if (event.target instanceof Element && event.target.closest('a')) {
