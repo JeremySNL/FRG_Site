@@ -4,7 +4,7 @@ import {
   locales,
   translationLanguageNames,
   translationLocales,
-} from '../src/lib/locale-registry.ts';
+} from '../src/i18n/locale-registry.ts';
 
 it('derives the site locale list from the default and translation locales', () => {
   expect(locales).toEqual([defaultLocale, ...translationLocales]);

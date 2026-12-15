@@ -1,7 +1,7 @@
 import {
   translationLocales,
   type TranslationLocale,
-} from '../../src/lib/locale-registry.ts';
+} from '../../src/i18n/locale-registry.ts';
 
 export interface PostReadyOptions {
   slug: string;

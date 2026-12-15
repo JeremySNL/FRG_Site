@@ -42,7 +42,7 @@ import {
   translationLanguageNames,
   translationLocales,
   type TranslationLocale,
-} from '../src/lib/locale-registry.ts';
+} from '../src/i18n/locale-registry.ts';
 import { markdownDocument } from './lib/yaml.ts';
 import {
   applyTranslations,

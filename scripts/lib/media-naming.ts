@@ -15,9 +15,6 @@
  * filesystem or the bucket.
  */
 
-/** A trailing WordPress resize marker, always at the end of the base name. */
-export const DERIVATIVE_SUFFIX = /-\d+x\d+(?:-\d+)?$/;
-
 /** Trailing words that describe the file, not the picture. */
 const NOISE_SUFFIX = /-(?:scaled|copy|photoroom|jpe?g|png|webp|jfif)$/;
 
@@ -41,29 +38,11 @@ const JUNK_NAME = [
   /^descarga(?:-\d+)?$/,
 ];
 
-/** The extension of a key, lowercased, including the dot. */
-export function extensionOf(key: string): string {
-  const file = key.slice(key.lastIndexOf('/') + 1);
-  const dot = file.lastIndexOf('.');
-  return dot < 0 ? '' : file.slice(dot).toLowerCase();
-}
-
 /** The last path segment of a key, without its extension. */
 export function baseNameOf(key: string): string {
   const file = key.slice(key.lastIndexOf('/') + 1);
   const dot = file.lastIndexOf('.');
   return dot < 0 ? file : file.slice(0, dot);
-}
-
-/** Drop the `-WxH` marker WordPress adds to every resized copy. */
-export function stripDerivativeSuffix(key: string): string {
-  const slash = key.lastIndexOf('/');
-  const dir = key.slice(0, slash + 1);
-  const file = key.slice(slash + 1);
-  const extension = extensionOf(key);
-  const base = extension ? file.slice(0, file.length - extension.length) : file;
-  const stripped = base.replace(DERIVATIVE_SUFFIX, '');
-  return stripped === base || !stripped ? key : `${dir}${stripped}${extension}`;
 }
 
 /** ASCII kebab-case, safe for a URL segment and for a shell. */

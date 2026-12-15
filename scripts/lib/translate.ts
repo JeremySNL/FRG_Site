@@ -11,7 +11,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-import { localizeHref, type Locale } from '../../src/lib/locales.ts';
+import { localizeHref, type Locale } from '../../src/i18n/locales.ts';
 
 /* --- source guards ------------------------------------------------------ */
 

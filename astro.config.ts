@@ -4,8 +4,8 @@ import cloudflare from '@astrojs/cloudflare';
 import { satteri } from '@astrojs/markdown-satteri';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, envField } from 'astro/config';
-import { createMediaUrlOptions } from './src/lib/media-url.ts';
-import { rehypeMediaUrls } from './src/lib/rehype-media.ts';
+import { createMediaUrlOptions } from './src/lib/media/media-url.ts';
+import { rehypeMediaUrls } from './src/lib/media/rehype-media.ts';
 
 const src = fileURLToPath(new URL('./src', import.meta.url));
 const envFile = fileURLToPath(new URL('./.env', import.meta.url));

@@ -8,7 +8,7 @@
  *
  * The I/O (encode, upload, verify) lives in the script itself.
  */
-import { WEBP_DELIVERY_WIDTH } from '../../src/lib/media-keys.ts';
+import { WEBP_DELIVERY_WIDTH } from '../../src/lib/media/media-keys.ts';
 import { baseNameOf, cleanEventSlug, descriptiveName } from './media-naming.ts';
 
 /**

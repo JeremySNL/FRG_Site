@@ -1,7 +1,7 @@
 import { glob } from 'astro/loaders';
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
-import { locales } from './lib/locales.ts';
+import { locales } from './i18n/locales.ts';
 import { TEAM_AREAS, TEAM_CONTINENTS, TEAM_GROUPS } from './lib/team.ts';
 
 /**

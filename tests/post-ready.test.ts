@@ -6,7 +6,7 @@ import {
   parsePostReadyArgs,
   translationArgsForPostReady,
 } from '../scripts/lib/post-ready.ts';
-import { translationLocales } from '../src/lib/locale-registry.ts';
+import { translationLocales } from '../src/i18n/locale-registry.ts';
 
 const postReadyScript = resolve(process.cwd(), 'scripts/post-ready.mts');
 

@@ -8,7 +8,7 @@ import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
 
 import { getPosts } from '~/lib/content.ts';
-import { defaultLocale } from '~/lib/locales.ts';
+import { defaultLocale } from '~/i18n/locales.ts';
 import { site } from '~/lib/site.ts';
 
 export const GET: APIRoute = async () => {

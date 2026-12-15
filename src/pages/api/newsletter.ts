@@ -1,9 +1,9 @@
 /**
  * The newsletter sign-up endpoint used by the footer form.
  */
-import { createFormHandler } from '~/lib/api.ts';
-import { newsletterSchema } from '~/lib/forms.ts';
-import { formatBody } from '~/lib/mail.ts';
+import { createFormHandler } from '~/lib/forms/api.ts';
+import { newsletterSchema } from '~/lib/forms/schemas.ts';
+import { formatBody } from '~/lib/forms/mail.ts';
 
 /** This endpoint runs on the Worker, not at build time. */
 export const prerender = false;

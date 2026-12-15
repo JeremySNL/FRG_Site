@@ -18,8 +18,6 @@ export default defineConfig(
     '.wrangler/**',
     'node_modules/**',
     'coverage/**',
-    'playwright-report/**',
-    'test-results/**',
   ]),
 
   js.configs.recommended,
@@ -55,7 +53,7 @@ export default defineConfig(
     },
   },
 
-  // The migration scripts talk to the console on purpose.
+  // The command-line scripts talk to the console on purpose.
   {
     files: ['scripts/**/*.mts'],
     rules: {

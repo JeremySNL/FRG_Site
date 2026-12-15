@@ -5,7 +5,7 @@
  * (`wp_options`, the Elementor header template id 182 and the footer
  * template id 481) — nothing is invented.
  */
-import { createMediaUrlOptions, resolveMediaUrl } from './media-url.ts';
+import { createMediaUrlOptions, resolveMediaUrl } from './media/media-url.ts';
 
 const configuredMediaBaseUrl =
   import.meta.env.MEDIA_BASE_URL ?? import.meta.env.R2_PUBLIC_URL;

@@ -4,9 +4,9 @@
  * Reproduces the WPForms form 292 of the old site: name, phone, e-mail and a
  * free-text message.
  */
-import { createFormHandler } from '~/lib/api.ts';
-import { contactSchema } from '~/lib/forms.ts';
-import { formatBody } from '~/lib/mail.ts';
+import { createFormHandler } from '~/lib/forms/api.ts';
+import { contactSchema } from '~/lib/forms/schemas.ts';
+import { formatBody } from '~/lib/forms/mail.ts';
 
 /** This endpoint runs on the Worker, not at build time. */
 export const prerender = false;

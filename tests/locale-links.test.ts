@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { parse as parseYaml } from 'yaml';
 
 import { localizeLinks } from '../scripts/lib/translate.ts';
-import { translationLocales } from '../src/lib/locale-registry.ts';
-import { localizeHref } from '../src/lib/locales.ts';
+import { translationLocales } from '../src/i18n/locale-registry.ts';
+import { localizeHref } from '../src/i18n/locales.ts';
 
 /**
  * A button of a translated page must stay in that language: `/donar/` on the

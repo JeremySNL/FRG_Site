@@ -56,8 +56,6 @@ export const tokens = {
   'radius-pill': '9999px',
 } as const;
 
-export type TokenName = keyof typeof tokens;
-
 /** Flat colour map, handy when a component needs a raw hex value. */
 export const colors = {
   primary: tokens['color-primary'],
@@ -80,14 +78,3 @@ export const colors = {
   white: tokens['color-white'],
   black: tokens['color-black'],
 } as const;
-
-/** The display type scale, largest first. */
-export const displayScale = [
-  tokens['text-display-2xl'],
-  tokens['text-display-xl'],
-  tokens['text-display-lg'],
-  tokens['text-display-md'],
-  tokens['text-display-sm'],
-  tokens['text-display-xs'],
-  tokens['text-display-2xs'],
-] as const;

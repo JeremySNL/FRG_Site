@@ -5,12 +5,9 @@
  * `src/components/blocks/`. Keeping the structure in content (rather than in
  * templates) means a page can be re-arranged by editing YAML.
  *
- * These types are the shared contract between:
- *  - `src/content.config.ts` (the Zod schema that validates content)
- *  - `scripts/extract-wp.mts` (the WordPress importer)
- *
- * `tests/blocks.test.ts` asserts that both sides describe the same set of
- * block types.
+ * These types are the contract of `src/content.config.ts` (the Zod schema that
+ * validates content). `tests/blocks.test.ts` asserts that both sides describe
+ * the same set of block types.
  */
 
 import type { TeamArea, TeamContinent } from './team.ts';

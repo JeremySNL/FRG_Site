@@ -1,8 +1,11 @@
 import { expect, it } from 'vitest';
 import { markdownToHtml } from 'satteri';
-import { createMediaUrlOptions, resolveMediaUrl } from '../src/lib/media-url.ts';
-import { rewriteMediaHtml } from '../src/lib/media-html.ts';
-import { rehypeMediaUrls, rewriteHastMediaUrls } from '../src/lib/rehype-media.ts';
+import { createMediaUrlOptions, resolveMediaUrl } from '../src/lib/media/media-url.ts';
+import { rewriteMediaHtml } from '../src/lib/media/media-html.ts';
+import {
+  rehypeMediaUrls,
+  rewriteHastMediaUrls,
+} from '../src/lib/media/rehype-media.ts';
 
 const R2_BASE = 'https://pub-example.r2.dev';
 const R2_CUSTOM_BASE = 'https://media.fundacionrosariogaton.org';

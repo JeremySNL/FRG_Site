@@ -7,7 +7,7 @@
  */
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 
-import { defaultLocale, type Locale } from './locales.ts';
+import { defaultLocale, type Locale } from '../i18n/locales.ts';
 
 export type PageEntry = CollectionEntry<'pages'>;
 export type PostEntry = CollectionEntry<'posts'>;

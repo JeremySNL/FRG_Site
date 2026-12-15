@@ -17,7 +17,7 @@ import {
   getPrograms,
   getTags,
 } from './content.ts';
-import { defaultLocale, locales } from './locales.ts';
+import { defaultLocale, locales } from '../i18n/locales.ts';
 
 /** Join path segments, skipping the empty ones. */
 export function joinPath(...parts: string[]): string {

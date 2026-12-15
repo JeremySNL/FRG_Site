@@ -11,8 +11,8 @@
  */
 import { countryCentre, findCountry, worldMap } from '~/lib/world-map.ts';
 import type { MapCountry } from '~/lib/world-map.ts';
-import { getUi } from '~/lib/ui.ts';
-import type { Locale } from '~/lib/locales.ts';
+import { getUi } from '~/i18n/ui.ts';
+import type { Locale } from '~/i18n/locales.ts';
 
 interface Props {
   locale: Locale;
@@ -67,7 +67,12 @@ const legend = [
     ))}
     {home && (
       <>
-        <circle cx={hx} cy={hy} r="9" class="fill-none stroke-white/80" stroke-width="1.2"
+        <circle
+          cx={hx}
+          cy={hy}
+          r="9"
+          class="fill-none stroke-white/80"
+          stroke-width="1.2"
         ></circle>
         <circle cx={hx} cy={hy} r="4" class="fill-white"></circle>
       </>
@@ -82,7 +87,9 @@ const legend = [
             aria-hidden="true"
             class:list={[
               'inline-block size-5',
-              kind === 'hq' ? 'rounded-full border-2 border-white/80 bg-white' : 'rounded-sm',
+              kind === 'hq'
+                ? 'rounded-full border-2 border-white/80 bg-white'
+                : 'rounded-sm',
               kind === 'lit' && 'bg-primary',
               kind === 'open' && 'bg-white/25',
             ]}

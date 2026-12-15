@@ -10,8 +10,8 @@
 import { render } from 'astro:content';
 
 import TranslationNotice from './TranslationNotice.astro';
-import { getUi } from '~/lib/ui.ts';
-import { localePath, type Locale } from '~/lib/locales.ts';
+import { getUi } from '~/i18n/ui.ts';
+import { localePath, type Locale } from '~/i18n/locales.ts';
 import { mediaUrl } from '~/lib/site.ts';
 import { getPostsByCategory, getPrograms, type ProgramEntry } from '~/lib/content.ts';
 import { donatePath } from '~/lib/navigation.ts';

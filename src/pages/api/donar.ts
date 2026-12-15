@@ -6,9 +6,9 @@
  * team, who coordinate the donation out of band. That keeps the project out
  * of PCI scope.
  */
-import { createFormHandler } from '~/lib/api.ts';
-import { donationSchema } from '~/lib/forms.ts';
-import { formatBody } from '~/lib/mail.ts';
+import { createFormHandler } from '~/lib/forms/api.ts';
+import { donationSchema } from '~/lib/forms/schemas.ts';
+import { formatBody } from '~/lib/forms/mail.ts';
 
 /** This endpoint runs on the Worker, not at build time. */
 export const prerender = false;

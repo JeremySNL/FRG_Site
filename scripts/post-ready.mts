@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 
-import { localePath } from '../src/lib/locales.ts';
+import { localePath } from '../src/i18n/locales.ts';
 import { isSkippedSource } from './lib/translate.ts';
 import { parsePostReadyArgs, translationArgsForPostReady } from './lib/post-ready.ts';
 

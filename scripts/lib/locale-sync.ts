@@ -20,7 +20,7 @@ import { parse as parseYaml } from 'yaml';
 import {
   translationLocales,
   type TranslationLocale,
-} from '../../src/lib/locale-registry.ts';
+} from '../../src/i18n/locale-registry.ts';
 import {
   applyTranslations,
   collectTranslatableStrings,

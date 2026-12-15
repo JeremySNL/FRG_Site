@@ -13,7 +13,7 @@ import {
   localeInfo,
   localePath,
   type Locale,
-} from './locales.ts';
+} from '../i18n/locales.ts';
 
 export interface SeoInput {
   locale: Locale;

@@ -107,12 +107,12 @@ Los medios del sitio se sirven desde la base pública de R2 (`https://media.fund
 2. El comando codifica cada archivo a un único WebP, lo sube, verifica la URL pública e imprime dos bloques: la key relativa para el campo `image` del frontmatter y las URL absolutas para las imágenes en línea del Markdown.
 3. Revisá el texto alternativo y el build local antes de hacer push.
 
-Los destinos numerados nunca pisan: continúan la numeración de la carpeta. Los destinos de clave fija tampoco: si el objeto ya existe, suben la versión siguiente (`cover.webp` → `cover-2.webp`) y te indican qué archivo `.md` actualizar, porque los objetos se cachean como inmutables durante un año. Las utilidades antiguas de migración desde WordPress (`npm run migrate:media`) son para trabajo de migración, no para el flujo de cada artículo. No pongas credenciales ni URL privadas dentro del Markdown.
+Los destinos numerados nunca pisan: continúan la numeración de la carpeta. Los destinos de clave fija tampoco: si el objeto ya existe, suben la versión siguiente (`cover.webp` → `cover-2.webp`) y te indican qué archivo `.md` actualizar, porque los objetos se cachean como inmutables durante un año. No pongas credenciales ni URL privadas dentro del Markdown.
 
 ## Código del sitio y formularios
 
-- El ruteo y la selección de idioma están en `src/pages/[...path].astro` y `src/lib/locales.ts`; el español es el idioma por defecto.
-- Los endpoints de formularios están en `src/pages/api/`. Usan los ayudantes compartidos de validación y rate limit de `src/lib/api.ts`, y secretos del entorno de despliegue.
+- El ruteo y la selección de idioma están en `src/pages/[...path].astro` y `src/i18n/locales.ts`; el español es el idioma por defecto.
+- Los endpoints de formularios están en `src/pages/api/`. Usan los ayudantes compartidos de validación y rate limit de `src/lib/forms/api.ts`, y secretos del entorno de despliegue.
 - Nunca pongas secretos de Turnstile o Resend en el contenido, en archivos de cliente ni en configuración versionada. Manéjalos con el flujo de secretos de Cloudflare.
 - El `wrangler.jsonc` de la raíz omite a propósito `main`/`assets`, que son generados. Los despliegues de rutina deben usar el pipeline de push a `main`, no editar la configuración generada.
 

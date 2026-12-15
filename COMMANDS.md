@@ -199,14 +199,6 @@ npm run build      # build de producción completo
 
 `check` y `typecheck` no son lo mismo: el primero entiende archivos `.astro` y el frontmatter de las colecciones; el segundo solo TypeScript.
 
-E2E (navegador real, más lento):
-
-```bash
-npm run test:e2e
-```
-
-Levanta solo el servidor de desarrollo en el puerto 4321. Si falta el navegador: `npx playwright install chromium`.
-
 Un test suelto: `npx vitest run tests/tokens.test.ts` o `npx vitest run -t "texto del test"`.
 
 ### Atajos que conviene conocer
@@ -239,19 +231,13 @@ npm run deploy           # deploy manual directo con Wrangler
 
 Ese último existe, pero el camino normal es el push. Ojo: **no** agregues `main` ni `assets` a `wrangler.jsonc`; el build los genera.
 
-## T12. Migración desde WordPress — histórico 🔴 NO REPETIR
+## T12. Regenerar las redirecciones 🟢
 
-Estos comandos ya se ejecutaron una vez. Existen como registro de cómo se hizo el sitio, no como herramientas de trabajo.
+```bash
+npm run migrate:redirects
+```
 
-| Comando                     | Qué hace                                                                         | Riesgo                          |
-| --------------------------- | -------------------------------------------------------------------------------- | ------------------------------- |
-| `npm run migrate:extract`   | Importa el dump de WordPress y **borra `src/content/es/`** antes de reescribirlo | 🔴 destruye el contenido actual |
-| `npm run migrate:media`     | Recrea las keys viejas `YYYY/MM/...` en el bucket                                | 🔴 desordena el bucket          |
-| `npm run migrate:redirects` | Regenera `public/_redirects` desde el frontmatter                                | 🟢 seguro, determinista         |
-
-Si alguna vez hay que tocarlos, hablemos primero.
-
-Las herramientas de media modernas (`plan-media-keys`, `apply-media-keys`) tampoco son de uso diario: ya cumplieron. Para imágenes nuevas, siempre `media:add`.
+Regenera `public/_redirects` desde el frontmatter. Ejecútalo después de tocar las reglas de `scripts/generate-redirects.mts`.
 
 ---
 
@@ -274,7 +260,6 @@ Las herramientas de media modernas (`plan-media-keys`, `apply-media-keys`) tampo
 | Tests en escucha                  | `npm run test:watch`                                            |
 | Corregir lint                     | `npm run lint:fix`                                              |
 | Formatear un archivo              | `npx prettier --write <archivo>`                                |
-| Probar en navegador               | `npm run test:e2e`                                              |
 | Ver el build local                | `npm run preview`                                               |
 | Publicar                          | push a `main`                                                   |
 | Deploy manual                     | `npm run deploy`                                                |
@@ -312,7 +297,6 @@ Todos los comandos del proyecto en un solo lugar, con las mismas marcas de riesg
 | `npm run test`                                           | Suite de Vitest (30 s de timeout por test).                         | 🟢     |
 | `npm run verify`                                         | check, lint, tests y build juntos; es el build de Cloudflare.       | 🟢     |
 | `npm run test:watch`                                     | Vitest en modo escucha, al guardar un archivo.                      | 🟢     |
-| `npm run test:e2e`                                       | Playwright; levanta su propio dev server en el puerto 4321.         | 🟢     |
 | `npm run post:ready -- --slug <slug>`                    | Traduce ese post y corre check, lint, tests y build.                | 🟡     |
 | `npm run translate`                                      | Traduce lo que falte en todos los idiomas destino.                  | 🟡     |
 | `npm run translate -- --locale <loc>`                    | Traduce un solo idioma.                                             | 🟡     |
@@ -331,12 +315,5 @@ Todos los comandos del proyecto en un solo lugar, con las mismas marcas de riesg
 | `npm run deploy:preview`                                 | Build más Wrangler en seco, sin publicar.                           | 🟢     |
 | `npm run deploy`                                         | Deploy manual directo con Wrangler (el normal es push a `main`).    | 🟡     |
 | `npm run migrate:redirects`                              | Regenera `public/_redirects` desde el frontmatter.                  | 🟢     |
-| `npm run migrate:extract`                                | Importa el dump de WordPress y borra `src/content/es/` antes.       | 🔴     |
-| `npm run migrate:media`                                  | Recrea las keys legacy `YYYY/MM` en el bucket.                      | 🔴     |
-| `node scripts/plan-media-keys.mts`                       | Regenera el manifiesto de migración.                                | 🟡     |
-| `node scripts/apply-media-keys.mts --upload`             | Sube las keys del manifiesto.                                       | 🟡     |
-| `node scripts/apply-media-keys.mts --rewrite`            | Reescribe las referencias del contenido al esquema nuevo.           | 🔴     |
-| `node scripts/apply-media-keys.mts --verify`             | HEAD de cada key nueva contra el bucket.                            | 🟢     |
-| `node scripts/apply-media-keys.mts --prune`              | Borra las keys legacy del bucket.                                   | 🔴     |
 
 Los comandos que no están en esta tabla no existen. Si dudas, `npm run` sin argumentos lista los scripts disponibles.

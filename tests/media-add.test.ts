@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WEBP_DELIVERY_WIDTH } from '../src/lib/media-keys.ts';
+import { WEBP_DELIVERY_WIDTH } from '../src/lib/media/media-keys.ts';
 import {
   buildMediaTargets,
   deliveryWidthFor,

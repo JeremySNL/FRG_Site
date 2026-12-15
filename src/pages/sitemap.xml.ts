@@ -16,7 +16,7 @@ import {
   getPosts,
   getPrograms,
 } from '~/lib/content.ts';
-import { defaultLocale, localeInfo, localePath } from '~/lib/locales.ts';
+import { defaultLocale, localeInfo, localePath } from '~/i18n/locales.ts';
 import { site } from '~/lib/site.ts';
 
 interface Entry {

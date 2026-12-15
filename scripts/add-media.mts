@@ -39,8 +39,8 @@ import { AwsClient } from 'aws4fetch';
 import sharp from 'sharp';
 import { parse as parseYaml } from 'yaml';
 
-import { isMediaPath } from '../src/lib/media-keys.ts';
-import { R2_MEDIA_BASE_URL } from '../src/lib/media-url.ts';
+import { isMediaPath } from '../src/lib/media/media-keys.ts';
+import { R2_MEDIA_BASE_URL } from '../src/lib/media/media-url.ts';
 import {
   buildMediaTargets,
   deliveryWidthFor,

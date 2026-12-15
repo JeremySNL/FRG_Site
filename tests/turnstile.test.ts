@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { verifyTurnstile } from '../src/lib/turnstile.ts';
+import { verifyTurnstile } from '../src/lib/forms/turnstile.ts';
 
 /**
  * The Turnstile check is the only bot protection the form endpoints have: the

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { sendNotification } from '../src/lib/mail.ts';
+import { sendNotification } from '../src/lib/forms/mail.ts';
 
 /**
  * The Resend key is a secret-schema variable: the build never inlines it, so

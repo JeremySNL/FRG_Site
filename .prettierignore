@@ -4,8 +4,6 @@ dist/
 .wrangler/
 node_modules/
 coverage/
-playwright-report/
-test-results/
 
 # The content is written by the importer and the translator.
 src/content/
@@ -14,7 +12,5 @@ src/content/
 package-lock.json
 public/_redirects
 
-# Agent tooling and its working notes, not part of the site.
+# Agent tooling, not part of the site.
 .claude/
-.agents/
-odd/

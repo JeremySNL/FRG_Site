@@ -41,7 +41,7 @@ import {
   defaultLocale,
   translationLanguageNames,
   type TranslationLocale,
-} from '../src/lib/locale-registry.ts';
+} from '../src/i18n/locale-registry.ts';
 import {
   completeLocaleSync,
   baselineFromHistory,

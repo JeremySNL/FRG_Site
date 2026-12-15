@@ -41,7 +41,7 @@ describe('enumerateStaticPaths', () => {
     collections.set('pages', [page('en', 'about-us', 1), page('es', 'nosotros', 1)]);
 
     const { enumerateStaticPaths } = await import('../src/lib/routing.ts');
-    const { defaultLocale } = await import('../src/lib/locales.ts');
+    const { defaultLocale } = await import('../src/i18n/locales.ts');
 
     const paths = await enumerateStaticPaths();
     const slugs = paths

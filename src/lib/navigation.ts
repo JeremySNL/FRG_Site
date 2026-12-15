@@ -5,7 +5,7 @@
  * `nav`, `navLabel` and `navParent` fields of a page decide where it shows up,
  * so the menu can be reshaped by editing frontmatter only.
  */
-import { localePath, type Locale } from './locales.ts';
+import { localePath, type Locale } from '../i18n/locales.ts';
 import { getPages, type PageEntry } from './content.ts';
 
 export interface NavItem {
