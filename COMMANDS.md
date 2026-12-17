@@ -156,6 +156,14 @@ npm run media:add -- --dir brand --file ./logo-nuevo.png
 
 `--page` escribe en `pages/<slug>/` y `--dir` en la carpeta que le pases (con barra incluida, ej. `brand/` o `photos/2026-11-05-evento`). Los dos **numeran**: si la carpeta ya tiene `01`, la nueva entra como `02`, y nunca pisan nada.
 
+### Imágenes para redes sociales
+
+```bash
+npm run media:add -- --social henrry-de-oleo-morillo-post --file ./post.jpeg
+```
+
+Deja la imagen en `social/<slug>.webp` **sin número** (queda en `https://media.fundacionrosariogaton.org/social/<slug>.webp`). Se usa para dar a Buffer una URL pública, porque su conector no puede leer archivos fuera del proyecto. Es clave fija: si ya existe con otro contenido, sube `<slug>-2.webp`.
+
 ## T8. Cambiar colores o tipografías 🔴 (por el test, no por riesgo)
 
 Los tokens están en **dos lugares que deben coincidir**:

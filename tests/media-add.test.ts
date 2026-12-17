@@ -11,6 +11,7 @@ import {
   pageFolder,
   parseMediaAddArgs,
   programKey,
+  socialKey,
   teamKey,
   versionedKey,
 } from '../scripts/lib/media-add.ts';
@@ -40,6 +41,18 @@ describe('isSafeFolder', () => {
 });
 
 describe('parseMediaAddArgs', () => {
+  it('accepts a social post as a single file and rejects several', () => {
+    expect(
+      parseMediaAddArgs(['--social', 'ana-perez-post', '--file', 'a.jpg']).social,
+    ).toBe('ana-perez-post');
+    expect(() =>
+      parseMediaAddArgs(['--social', 'x', '--file', 'a.jpg', 'b.jpg']),
+    ).toThrow(/single --file/);
+    expect(() => parseMediaAddArgs(['--social', 'Bad Slug', '--file', 'a.jpg'])).toThrow(
+      /slug/,
+    );
+  });
+
   it('accepts a post and several files', () => {
     expect(
       parseMediaAddArgs([
@@ -137,6 +150,7 @@ describe('target paths', () => {
     expect(pageFolder('contacto')).toBe('pages/contacto');
     expect(programKey('vivienda-digna')).toBe('programs/vivienda-digna/cover.webp');
     expect(teamKey('rosario-gaton')).toBe('team/rosario-gaton.webp');
+    expect(socialKey('ana-perez-post')).toBe('social/ana-perez-post.webp');
   });
 
   it('trims the trailing slashes a user types around --dir', () => {

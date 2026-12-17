@@ -10,6 +10,7 @@
  *   npm run media:add -- --page contacto --file ./foto.jpg
  *   npm run media:add -- --program vivienda-digna --file ./portada.jpg
  *   npm run media:add -- --team rosario-gaton --file ./retrato.jpg
+ *   npm run media:add -- --social henrry-de-oleo-morillo-post --file ./post.jpeg
  *   npm run media:add -- --dir brand --file ./logo.png
  *
  * Numbered targets (post, event, page, dir) append to the folder, so a second
@@ -52,6 +53,7 @@ import {
   pageFolder,
   parseMediaAddArgs,
   programKey,
+  socialKey,
   teamKey,
   versionedKey,
   type MediaAddOptions,
@@ -79,6 +81,7 @@ const USAGE = [
   '  --page <slug>           pages/<slug>/                   numerado',
   '  --program <slug>        programs/<slug>/cover.webp      clave fija, versionada al reemplazar',
   '  --team <slug>           team/<slug>.webp                clave fija, versionada al reemplazar, 480 px',
+  '  --social <slug>         social/<slug>.webp              clave fija sin número, versionada al reemplazar',
   '  --dir <carpeta>         cualquier carpeta, ej. brand/   numerado',
   '',
   '  --file      Uno o más archivos locales (repetí la bandera o listalos después).',
@@ -280,9 +283,19 @@ async function resolvePlan(options: MediaAddOptions): Promise<Plan> {
     };
   }
 
+  if (options.social) {
+    const key = socialKey(options.social);
+    return {
+      folder: key.slice(0, key.lastIndexOf('/')),
+      fixedKey: key,
+      alt: options.social,
+      hint: 'URL pública para Buffer (ver LEEME.txt de posts-embajadores)',
+    };
+  }
+
   const dir = options.dir ? normalizeDir(options.dir) : '';
   if (!dir || !isSafeFolder(dir, 1)) {
-    throw new Error('Pass one of --post, --event, --page, --program, --team or --dir.');
+    throw new Error('Pass one of --post, --event, --page, --program, --team, --social or --dir.');
   }
 
   return { folder: dir, alt: dir.split('/').pop() ?? dir };

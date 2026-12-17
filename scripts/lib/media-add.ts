@@ -30,6 +30,8 @@ export interface MediaAddOptions {
   program?: string;
   /** Person slug: the single fixed key `team/<slug>.webp`. */
   team?: string;
+  /** Social post slug: the single fixed key `social/<slug>.webp`, never numbered. */
+  social?: string;
   /** Any other folder inside the bucket, taken as written. */
   dir?: string;
   /** Local files to encode and upload, in the order given. */
@@ -43,7 +45,7 @@ export interface MediaAddOptions {
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const EVENT_FOLDER_PATTERN = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-const TARGET_FLAGS = ['--post', '--event', '--page', '--program', '--team', '--dir'];
+const TARGET_FLAGS = ['--post', '--event', '--page', '--program', '--team', '--social', '--dir'];
 
 /** Read the arguments of `npm run media:add`. */
 export function parseMediaAddArgs(args: string[]): MediaAddOptions {
@@ -106,6 +108,7 @@ export function parseMediaAddArgs(args: string[]): MediaAddOptions {
   const page = values.get('--page');
   const program = values.get('--program');
   const team = values.get('--team');
+  const social = values.get('--social');
   const rawDir = values.get('--dir');
 
   for (const [flag, value] of [
@@ -113,6 +116,7 @@ export function parseMediaAddArgs(args: string[]): MediaAddOptions {
     ['--page', page],
     ['--program', program],
     ['--team', team],
+    ['--social', social],
   ] as const) {
     if (value !== undefined && !SLUG_PATTERN.test(value)) {
       throw new Error(`${flag} must be a lowercase URL-safe slug.`);
@@ -136,8 +140,9 @@ export function parseMediaAddArgs(args: string[]): MediaAddOptions {
   }
 
   // A fixed key holds one object, so several files have nowhere to go.
-  if ((program !== undefined || team !== undefined) && files.length > 1) {
-    throw new Error('--program and --team take a single --file.');
+  if ((program !== undefined || team !== undefined || social !== undefined) &&
+    files.length > 1) {
+    throw new Error('--program, --team and --social take a single --file.');
   }
 
   return {
@@ -146,6 +151,7 @@ export function parseMediaAddArgs(args: string[]): MediaAddOptions {
     page,
     program,
     team,
+    social,
     dir,
     files,
     alt: values.get('--alt'),
@@ -214,6 +220,11 @@ export function programKey(slug: string): string {
 /** The single portrait of a team member. */
 export function teamKey(slug: string): string {
   return `team/${slug}.webp`;
+}
+
+/** The single image of a social post, kept under its own name (no ordinal). */
+export function socialKey(slug: string): string {
+  return `social/${slug}.webp`;
 }
 
 /** The maximum width a run encodes to: narrower for portraits, 1600px otherwise. */
