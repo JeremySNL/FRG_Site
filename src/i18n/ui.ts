@@ -133,6 +133,7 @@ export interface UiStrings {
   teamAreaRepresentaciones: string;
   teamAreaJuventud: string;
   teamAreaAgricultura: string;
+  teamAreaEmprendimiento: string;
   translationPendingTitle: string;
   translationPendingText: string;
   form: {

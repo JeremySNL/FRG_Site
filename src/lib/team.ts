@@ -39,6 +39,7 @@ export const TEAM_AREAS = [
   'salud',
   'juventud',
   'agricultura',
+  'emprendimiento',
   'seguros',
   'representaciones',
 ] as const;
