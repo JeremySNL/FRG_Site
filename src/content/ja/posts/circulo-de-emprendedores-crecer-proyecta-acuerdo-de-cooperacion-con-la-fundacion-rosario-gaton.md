@@ -1,41 +1,41 @@
 ---
-title: "Círculo de Emprendedores CrecerはFundación Rosario Gatónとの協力協定を計画しています"
+title: "Fundación Rosario GatónとCírculo de Emprendedores Crecerが協力協定を計画"
 slug: "circulo-de-emprendedores-crecer-proyecta-acuerdo-de-cooperacion-con-la-fundacion-rosario-gaton"
 locale: "ja"
 date: "2026-12-17"
-excerpt: "TV Crecerの番組内でJulio Rosarioは、Círculo de Emprendedores CrecerとFundación Rosario Gatónが2027年に向けたその他の提携とともに、協力協定の締結を予定していると発表しました。"
+excerpt: "創設者のDr. Julio Rosario Gatón会長は、TV Crecerで、財団とCírculo de Emprendedores Crecerが2027年に向けた他の提携とともに協力協定を計画していると発表しました。"
 categories:
   - "alianzas-institucionales"
 tags:
   - "fundacion-rosario-gaton"
 videoUrl: "https://youtu.be/xyzzGjB3Vz8"
 image: "photos/2026-12-17-circulo-de-emprendedores-crecer-proyecta-acuerdo/02-julio-rosario-entrevista-tv-crecer.webp"
-imageAlt: "TV Crecerのスタジオで、マイクの前で両手を広げて笑顔を見せるCírculo de Emprendedores Crecer創設者のJulio Rosario"
+imageAlt: "TV Crecerのスタジオで、マイクの前で両手を広げて笑顔を見せるFundación Rosario Gatón創設代表のDr. Julio Rosario Gatón"
 ---
 
-番組『TV Crecer』のインタビューにおいて、Círculo de Emprendedores Crecerの創設者である*Julio Rosario*は、この取り組みおよびPremios Crecerについて語り、Fundación Rosario Gatónとの協力協定が予定されていることを発表しました。パネルには同財団の起業・経済開発部門の国内ディレクターである*Kirssy Asenjo*氏が参加しました。
+番組『TV Crecer』のインタビューで、Fundación Rosario Gatónの創設代表である*Dr. Julio Rosario Gatón*は、Círculo de Emprendedores CrecerとPremios Crecerについて語り、同サークルと財団との間で協力協定が計画されていると発表しました。パネルには、財団の起業・経済開発分野の国家ディレクターである*Kirssy Asenjo*が参加しました。
 
 ## 進行中の協力協定
 
-Rosarioは、同財団との関係が個人的なつながりから制度的な枠組みへと移行しなければならないと説明しました。そのため、Círculo de Emprendedores CrecerはFundación Rosario Gatónとの協力協定を結び、プレス支援のロジスティクスを必要とする財団のプロジェクトに同サークルが参加することになると述べました。
+Rosario Gatónは、Círculo de Emprendedores Crecerと財団の関係を、個人同士のつながりから制度的な枠組みへと移すべきだと説明しました。そのため、プレス関連のロジスティクスを要する財団のプロジェクトにサークルが参加できるよう、協力協定を結ぶ予定だと述べました。
 
-この協定は計画段階のものとして提示され、インタビュー内では将来のこととして言及されました。
+この協定は計画として紹介されており、インタビューでは未来形で語られました。
 
 ## 起業家のための提携
 
-対談の中で、Rosarioは同サークルのその他の提携について強調しました：
+対談の中で、Rosario Gatónはサークルのその他の提携にも触れました。
 
-- ワシントンにある米国少数派商工会議所（Cámara Minoritaria de Comercio de Estados Unidos）との協定。起業家が仲介者を介さずに輸出入を行えるようにするためのものです。
-- 欧州を拠点とする世界的な報道機関との提携、およびPremios Crecerをこれに結びつける可能性。
+- 起業家が仲介者を介さずに輸出入できるようにするための、米国ワシントンの米国マイノリティ商工会議所との協定。
+- 欧州に拠点を置く世界的なプレスとの提携、およびPremios Crecerとの連携の可能性。
 
-また、同サークルの活動範囲が5大洲に及び、参加者に国際的な認知をもたらしていることにも言及しました。
+また、その活動は五大陸に及び、参加者に国際的な知名度をもたらすと述べました。
 
 ## 2027年のガラに向けて
 
-Rosarioは、Proindustriaでの会議に100名以上の起業家が参加し、2027年の次回のPremios Crecerのガラでの表彰を期待していると語りました。さらに、政府閣僚や2名の元副大統領と対話を行ったほか、上院議員や州知事の出席も排除しないと付け加えました。
+Rosario Gatónは、Proindustriaでの会合に100人を超える起業家が参加し、2027年のPremios Crecer次回ガラで表彰されることを期待していると語りました。さらに、政府の閣僚や2人の元副大統領と話し合いを重ねており、上院議員と州知事の出席も否定しないと付け加えました。
 
-彼にとって、2027年は「分水嶺」であり、統合の年となります。
+彼にとって2027年は「before and after（転換点）」であり、定着の年になるといいます。
 
 ## 提携と持続可能な開発目標（SDGs）
 
-Rosarioは、国連のSDGsの目標17がまさに「パートナーシップ」であることを想起させ、同サークルが国連への加盟に向けた歩みを進めていると述べました。最後に、起業家たちに対してCírculo de Emprendedores Crecerへの参加を呼びかけました。
+Rosario Gatónは、国連のSDGsの目標17がまさに「パートナーシップ」であること、そして機関として国連への加盟に向けた手続きを進めていることを語りました。最後に、起業家にCírculo de Emprendedores Crecerへの参加を呼びかけました。
